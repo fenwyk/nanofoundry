@@ -55,12 +55,30 @@ fn pdk1_respirocyte_controller_drc_clean_and_310k_mission_verified() {
             s.first_law_residual
         );
     }
-    // Viscous adiabatic scaling to Freitas's 10 kHz control rate stays >500x below 0.3 pW;
-    // unmodulated 45 kT snap-through detents motivate the 2-Tier reversible core for true sub-fW operation.
+    // Viscous adiabatic scaling to Freitas's 10 kHz control rate stays well below 0.3 pW even
+    // when including the coupled diamondoid sorting rotors, water ballast valve, and glucose arm;
+    // unmodulated 45 kT snap-through detents motivate the 2-Tier reversible core for sub-fW operation.
     assert!(
-        report.freitas_power_margin_adiabatic > 500.0,
-        "expected >500x adiabatic viscous margin vs 0.3 pW Freitas budget, got {:.2}x",
+        report.freitas_power_margin_adiabatic > 300.0,
+        "expected >300x adiabatic viscous margin vs 0.3 pW Freitas budget (including coupled actuators), got {:.2}x",
         report.freitas_power_margin_adiabatic
+    );
+    // Verify all coupled external nanomechanical assemblies physically actuated in closed loop.
+    assert!(
+        report.o2_quanta_pumped > 0 && report.co2_quanta_pumped > 0,
+        "expected O2 and CO2 sorting rotors to pump quanta in closed loop, got O2={}, CO2={}",
+        report.o2_quanta_pumped,
+        report.co2_quanta_pumped
+    );
+    assert!(
+        report.peak_ballast_valve_open > 0.70,
+        "expected water ballast valve piston to open (>0.70) during PURGE, got {:.3}",
+        report.peak_ballast_valve_open
+    );
+    assert!(
+        report.glucose_arm_cycles >= 1,
+        "expected articulated glucose fuel-cell arm to complete >=1 cycle, got {}",
+        report.glucose_arm_cycles
     );
 }
 

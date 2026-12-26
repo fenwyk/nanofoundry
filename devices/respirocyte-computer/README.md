@@ -14,9 +14,14 @@ Sliding-rod logic (`PDK-0`) relies on slotted linear guide sleeves that introduc
 
 ## Live `steric` Workbench Verification (over Lumina MCP)
 
-### 1. Stateful 4-Phase `PDK-1` Respirocyte Flight Controller (`610` rotary bars, `0` DRC issues)
+### 1. Closed-Loop `PDK-1` Respirocyte Flight Controller & Coupled Nanomechanical Manifold (`610` rotary bars, `0` DRC issues)
 
-![Stateful PDK-1 Respirocyte Flight Controller running at 310 K in steric](docs/assets/controller_pdk1.png)
+Opening `artifacts/respirocyte_controller_pdk1.json` in `steric` launches the complete two-way coupled Freitas respirocyte assembly at `310.15 K`:
+
+- **Input actuation:** Overhead XY gantry + 6-DOF diamondoid Stewart Platform hexapod physically toggling the 22 dual-rail bistable input latches via steric contact.
+- **Output mechanisms (`ExternalMechanismSpec`):** Four color-coded molecular sorting rotor banks (`o2_load`, `o2_rel`, `co2_up`, `co2_vent`) mounted on a custom diamondoid gas manifold spine (`CustomVisualRig`), a reciprocating water-ballast apheresis valve piston (`ballast`), and a Drexlerian 3-DOF articulated glucose fuel-cell feeder arm (`gluc_en`) — all integrated inside `SimWorld`'s BAOAB solver with Newton's third-law reaction forces and First-Law energy accounting.
+
+![Closed-loop PDK-1 Respirocyte Flight Controller with coupled hexapod, sorting rotors, water ballast valve, and articulated glucose arm in steric](docs/assets/controller_pdk1.png)
 
 ### 2. Sub-Landauer 2-Tier 3D Mirror Reversible `PDK-1` Decision Core (`558` rotary bars, `0` DRC issues)
 
@@ -36,8 +41,8 @@ All three cores combined occupy **`64,000 nm³`** — **30× smaller** than Frei
 
 ## Physics Verification & Freitas Power-Budget Findings
 
-1. **10/10 Clinical Mission Scenarios (`310.15 K` BAOAB Langevin `SimWorld`):**
-   - Verified bit-for-bit across alveolar lung loading (`o2_load=1, co2_vent=1`), `1,000 atm` O₂ tank full interlock, systemic arterial coasting (`gluc_en=0`), hypoxic/hypercapnic peripheral tissue delivery (`o2_rel=1, co2_up=1`), emergency physician acoustic `BOOST`, apheresis water-ballast `PURGE`, hardware over-temperature/over-pressure sticky `SAFE_FAULT` latch, fault persistence after sensor recovery, physician acoustic `SAFE_RESET`, and post-reset alveolar resumption.
+1. **10/10 Clinical Mission Scenarios + Closed-Loop Actuation (`310.15 K` BAOAB Langevin `SimWorld`):**
+   - Verified bit-for-bit across alveolar lung loading (`o2_load=1, co2_vent=1`), `1,000 atm` O₂ tank full interlock, systemic arterial coasting (`gluc_en=0`), hypoxic/hypercapnic peripheral tissue delivery (`o2_rel=1, co2_up=1`), emergency physician acoustic `BOOST`, apheresis water-ballast `PURGE`, hardware over-temperature/over-pressure sticky `SAFE_FAULT` latch, fault persistence after sensor recovery, physician acoustic `SAFE_RESET`, and post-reset alveolar resumption — with `< 1%` relative First-Law energy residual while simultaneously driving the 4 sorting rotor banks (verified pumping O₂ and CO₂ quanta), water-ballast valve (`>70%` stroke during `PURGE`), and 3-DOF glucose fuel-cell arm (`≥1` completed pick-and-place strokes).
    - Enforces mechanical mutual exclusion (`!(o2_load && o2_rel)`, `!(co2_up && co2_vent)`) and hard rotor/fuel-cell lockout under any fault or tank-sensor paradox.
 2. **Why Reversible Modulated-Detent `PDK-1` Wins the `0.3 pW` Power Budget:**
    - The 4-phase sequential controller uses unmodulated `45 kT` holding detents (snap-through transitions), dissipating `~2.75 × 10⁶ zJ/step` at `5 GHz` (`0.33 fW` viscous-scaled to `10 kHz`, `911×` margin, but unmodulated detents impose a non-adiabatic floor).

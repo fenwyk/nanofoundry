@@ -28,8 +28,10 @@ use steric_eda::{
     run_reversible_drc, synthesize_pendulum_program_core,
 };
 use steric_sim::{
-    BOLTZMANN_J_PER_K, CalibratedMaterial, CircuitSpec, MaterialPreset, MotionKind, PortMetadata,
-    SimWorld,
+    ArticulatedArmSpec, Axis, BOLTZMANN_J_PER_K, CalibratedMaterial, CircuitSpec,
+    CustomVisualRigSpec, ExternalMechanismSpec, LinearValveSpec, MaterialPreset, MechanismSnapshot,
+    MotionKind, PortMetadata, RigAttachment, RigidVisualPrimitive, SimWorld, SortingRotorSpec,
+    VisualShape,
 };
 use thiserror::Error;
 
@@ -417,6 +419,14 @@ pub struct ControllerPhysicsReport {
     pub freitas_power_margin_conservative: f64,
     /// Headroom factor relative to Freitas's `0.3 pW` (`300 fW`) budget (adiabatic scaling).
     pub freitas_power_margin_adiabatic: f64,
+    /// Total `O₂` molecular quanta pumped across intake & delivery sorting rotors over the mission.
+    pub o2_quanta_pumped: u64,
+    /// Total `CO₂` molecular quanta pumped across scrub & vent sorting rotors over the mission.
+    pub co2_quanta_pumped: u64,
+    /// Peak normalized opening (`0..=1`) reached by the coupled water-ballast valve piston.
+    pub peak_ballast_valve_open: f32,
+    /// Total pick-and-place strokes completed by the coupled glucose fuel-cell articulated arm.
+    pub glucose_arm_cycles: u64,
 }
 
 /// Sub-Landauer thermodynamic audit of the 2-Tier 3D Mirror Reversible `PDK-1` Decision Core.
@@ -603,6 +613,147 @@ pub fn pendulum_core_io_metadata() -> Vec<PortMetadata> {
     ]
 }
 
+/// Builds the closed-loop Freitas Respirocyte external nanomechanical manifold coupled directly
+/// to the 610-bar `PDK-1` flight controller's output rods:
+///
+/// - Four diamondoid molecular sorting rotor banks (`o2_load`, `o2_rel`, `co2_up`, `co2_vent`)
+///   along the `+X` hull sector, unified by a data-driven custom diamondoid manifold spine.
+/// - A reciprocating diamondoid water-ballast apheresis valve piston driven by `ballast`.
+/// - A side-mounted Drexlerian 3-DOF articulated glucose fuel-cell feeder arm triggered by `gluc_en`.
+#[must_use]
+pub fn respirocyte_coupled_mechanisms(spec: &CircuitSpec) -> Vec<ExternalMechanismSpec> {
+    let k0 = spec.scale.stiffness_npm();
+    vec![
+        ExternalMechanismSpec::SortingRotor(SortingRotorSpec {
+            id: "o2_intake_rotor".to_owned(),
+            label: "O₂ Intake Rotor Bank".to_owned(),
+            clutch_rod_name: "o2_load".to_owned(),
+            invert_clutch: false,
+            mount_pos: [232.0, -145.0, 4.0],
+            axis: Axis::Z,
+            radius_stroke: 24.0,
+            thickness_stroke: 9.0,
+            pocket_count: 12,
+            inertia_kg_m2: 0.0,
+            target_omega_rad_per_t0: 0.045,
+            drive_torque_reduced: 18.0,
+            drag_reduced: 0.12,
+            clutch_stiffness_npm: 0.18 * k0,
+            color_rgb: [0.18, 0.80, 0.96],
+            quanta_unit: "O₂".to_owned(),
+        }),
+        ExternalMechanismSpec::SortingRotor(SortingRotorSpec {
+            id: "o2_delivery_rotor".to_owned(),
+            label: "O₂ Delivery Rotor Bank".to_owned(),
+            clutch_rod_name: "o2_rel".to_owned(),
+            invert_clutch: false,
+            mount_pos: [232.0, -50.0, 4.0],
+            axis: Axis::Z,
+            radius_stroke: 24.0,
+            thickness_stroke: 9.0,
+            pocket_count: 12,
+            inertia_kg_m2: 0.0,
+            target_omega_rad_per_t0: 0.045,
+            drive_torque_reduced: 18.0,
+            drag_reduced: 0.12,
+            clutch_stiffness_npm: 0.18 * k0,
+            color_rgb: [0.18, 0.88, 0.58],
+            quanta_unit: "O₂".to_owned(),
+        }),
+        ExternalMechanismSpec::SortingRotor(SortingRotorSpec {
+            id: "co2_scrub_rotor".to_owned(),
+            label: "CO₂ Scrub Rotor Bank".to_owned(),
+            clutch_rod_name: "co2_up".to_owned(),
+            invert_clutch: false,
+            mount_pos: [232.0, 45.0, 4.0],
+            axis: Axis::Z,
+            radius_stroke: 24.0,
+            thickness_stroke: 9.0,
+            pocket_count: 10,
+            inertia_kg_m2: 0.0,
+            target_omega_rad_per_t0: 0.045,
+            drive_torque_reduced: 18.0,
+            drag_reduced: 0.12,
+            clutch_stiffness_npm: 0.18 * k0,
+            color_rgb: [0.96, 0.70, 0.24],
+            quanta_unit: "CO₂".to_owned(),
+        }),
+        ExternalMechanismSpec::SortingRotor(SortingRotorSpec {
+            id: "co2_vent_rotor".to_owned(),
+            label: "CO₂ Vent Rotor Bank".to_owned(),
+            clutch_rod_name: "co2_vent".to_owned(),
+            invert_clutch: false,
+            mount_pos: [232.0, 140.0, 4.0],
+            axis: Axis::Z,
+            radius_stroke: 24.0,
+            thickness_stroke: 9.0,
+            pocket_count: 10,
+            inertia_kg_m2: 0.0,
+            target_omega_rad_per_t0: 0.045,
+            drive_torque_reduced: 18.0,
+            drag_reduced: 0.12,
+            clutch_stiffness_npm: 0.18 * k0,
+            color_rgb: [0.94, 0.42, 0.34],
+            quanta_unit: "CO₂".to_owned(),
+        }),
+        ExternalMechanismSpec::LinearValve(LinearValveSpec {
+            id: "water_ballast_valve".to_owned(),
+            label: "Water Ballast Valve".to_owned(),
+            drive_rod_name: "ballast".to_owned(),
+            mount_pos: [35.0, 278.0, 5.0],
+            axis: Axis::Y,
+            stroke_length: 22.0,
+            housing_size: [30.0, 38.0, 14.0],
+            mass_kg: 0.0,
+            coupling_stiffness_npm: 0.65 * k0,
+            return_stiffness_npm: 0.04 * k0,
+            color_rgb: [0.28, 0.66, 0.98],
+        }),
+        ExternalMechanismSpec::ArticulatedArm(ArticulatedArmSpec {
+            id: "glucose_feeder_arm".to_owned(),
+            label: "Glucose Fuel-Cell Arm".to_owned(),
+            trigger_rod_name: Some("gluc_en".to_owned()),
+            base_pos: [152.0, 278.0, 0.0],
+            pedestal_height: 20.0,
+            upper_len: 36.0,
+            forearm_len: 34.0,
+            wrist_len: 11.0,
+            home_tip: [122.0, 254.0, 24.0],
+            work_tip: [100.0, 232.0, 10.0],
+            tip_mass_kg: 0.0,
+            stiffness_npm: 16.0 * k0,
+            color_rgb: [0.96, 0.78, 0.28],
+        }),
+        // Data-driven custom diamondoid hull manifold spine unifying the 4 sorting rotor banks.
+        ExternalMechanismSpec::CustomVisualRig(CustomVisualRigSpec {
+            id: "rotor_manifold_spine".to_owned(),
+            label: "Diamondoid Gas Manifold".to_owned(),
+            attach_to: RigAttachment::WorldStatic {
+                position: [232.0, -2.5, -5.5],
+                euler_rad: [0.0, 0.0, 0.0],
+            },
+            primitives: vec![
+                RigidVisualPrimitive {
+                    shape: VisualShape::Box,
+                    local_center: [0.0, 0.0, 0.0],
+                    size: [22.0, 340.0, 5.0],
+                    local_euler_rad: [0.0; 3],
+                    color_rgb: [0.22, 0.26, 0.33],
+                    glow: 0.0,
+                },
+                RigidVisualPrimitive {
+                    shape: VisualShape::Box,
+                    local_center: [-26.0, 0.0, 1.5],
+                    size: [30.0, 310.0, 2.2],
+                    local_euler_rad: [0.0; 3],
+                    color_rgb: [0.28, 0.34, 0.42],
+                    glow: 0.04,
+                },
+            ],
+        }),
+    ]
+}
+
 /// Synthesizes the stateful `PDK-1` Respirocyte Flight Controller from `rtl/respirocyte_controller.v`
 /// and configures its BAOAB Langevin bath for human blood temperature (`310.15 K`).
 ///
@@ -625,6 +776,7 @@ pub fn synthesize_respirocyte_controller(
     apply_physiological_blood_temp_310k(&mut layout.spec);
     layout.spec.name = "respirocyte_controller_pdk1".to_owned();
     layout.spec.io_metadata = controller_io_metadata();
+    layout.spec.mechanisms = respirocyte_coupled_mechanisms(&layout.spec);
     let drc = run_full_drc(&layout.spec, rules);
     let audit = Pdk1Audit::from_spec(&layout.spec, &drc);
 
@@ -974,6 +1126,7 @@ pub fn verify_controller_physiological_scenarios(
     let mut ref_state = ControllerState::default();
     let mut results = Vec::with_capacity(scenarios.len());
     let mut total_diss_zj = 0.0_f64;
+    let mut peak_ballast_valve_open = 0.0_f32;
 
     for (idx, &(name, sensors)) in scenarios.iter().enumerate() {
         let finish_cycle = ((idx + 1) as f64) * k_cycles;
@@ -1013,7 +1166,41 @@ pub fn verify_controller_physiological_scenarios(
             first_law_residual: fl_res,
             first_law_relative_residual: fl_res.abs() / energy_scale,
         });
+        for snap in world.mechanism_snapshots() {
+            if let MechanismSnapshot::LinearValve {
+                id, open_fraction, ..
+            } = snap
+                && id == "water_ballast_valve"
+            {
+                peak_ballast_valve_open = peak_ballast_valve_open.max(open_fraction);
+            }
+        }
         ref_state = expected;
+    }
+
+    let mut o2_quanta_pumped = 0_u64;
+    let mut co2_quanta_pumped = 0_u64;
+    let mut glucose_arm_cycles = 0_u64;
+    for snap in world.mechanism_snapshots() {
+        match snap {
+            MechanismSnapshot::SortingRotor {
+                quanta_pumped,
+                quanta_unit,
+                ..
+            } => {
+                if quanta_unit == "O₂" || quanta_unit == "O2" {
+                    o2_quanta_pumped = o2_quanta_pumped.saturating_add(quanta_pumped);
+                } else {
+                    co2_quanta_pumped = co2_quanta_pumped.saturating_add(quanta_pumped);
+                }
+            }
+            MechanismSnapshot::ArticulatedArm {
+                cycles_completed, ..
+            } => {
+                glucose_arm_cycles = glucose_arm_cycles.saturating_add(cycles_completed);
+            }
+            _ => {}
+        }
     }
 
     let step_period_si = layout
@@ -1040,6 +1227,10 @@ pub fn verify_controller_physiological_scenarios(
         power_at_10khz_adiabatic_fw: power_at_10khz_adiabatic_w * 1.0e15,
         freitas_power_margin_conservative: FREITAS_POWER_BUDGET_W / power_at_10khz_no_adiabatic_w,
         freitas_power_margin_adiabatic: FREITAS_POWER_BUDGET_W / power_at_10khz_adiabatic_w,
+        o2_quanta_pumped,
+        co2_quanta_pumped,
+        peak_ballast_valve_open,
+        glucose_arm_cycles,
     })
 }
 

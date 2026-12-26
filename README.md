@@ -6,7 +6,7 @@ A workspace of diamondoid nanomechanical computers, mechanisms, and atomistic de
 
 | Device | Toolchain | Status | Description |
 | :--- | :--- | :--- | :--- |
-| [`devices/respirocyte-computer`](devices/respirocyte-computer/) | `steric` (`PDK-1`) | Verified (`310.15 K`) | Freitas-class respirocyte onboard computer suite: stateful 4-phase flight controller (`610` rotary bars), sub-Landauer 2-Tier 3D Mirror reversible decision core (`558` rotary bars), and bijective Pendulum inventory core (`1,250` rotary bars) — all `0` sliding sleeves, `0` DRC issues |
+| [`devices/respirocyte-computer`](devices/respirocyte-computer/) | `steric` (`PDK-1`) | Verified (`310.15 K`) | Closed-loop Freitas-class respirocyte computer & coupled nanomechanical manifold: 6-DOF Stewart hexapod input actuator → 610-bar stateful flight controller → 4 molecular sorting rotors, water-ballast valve & 3-DOF glucose arm, plus sub-Landauer reversible decision core (`558` bars) and bijective Pendulum inventory core (`1,250` bars) — all `0` sliding sleeves, `0` DRC issues |
 
 ## Workspace Layout
 

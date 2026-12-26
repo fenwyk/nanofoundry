@@ -80,9 +80,11 @@ fn run() -> Result<(), String> {
         ctrl.layout.cycles_per_state_step, ctrl.layout.spec.clock.period_reduced
     );
 
-    let ctrl_json = ctrl
-        .layout
-        .spec
+    let mut exported_ctrl = ctrl.layout.spec.clone();
+    exported_ctrl.hexapod_actuator = Some(steric_sim::HexapodSpec::auto_fit_for_circuit(
+        &exported_ctrl,
+    ));
+    let ctrl_json = exported_ctrl
         .to_json_pretty()
         .map_err(|e| format!("serialize controller JSON: {e}"))?;
     let ctrl_path = out_dir.join("respirocyte_controller_pdk1.json");
