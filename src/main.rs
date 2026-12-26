@@ -58,8 +58,11 @@ fn write_json(path: &PathBuf, content: &str) -> Result<(), String> {
 }
 
 fn run() -> Result<(), String> {
-    let out_dir = std::env::args()
-        .nth(1)
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    let export_only = args.iter().any(|a| a == "--export-only");
+    let out_dir = args
+        .iter()
+        .find(|a| !a.starts_with('-'))
         .map_or_else(|| PathBuf::from("artifacts"), PathBuf::from);
 
     println!(
@@ -115,6 +118,14 @@ fn run() -> Result<(), String> {
         .map_err(|e| format!("serialize pendulum core JSON: {e}"))?;
     let pend_path = out_dir.join("respirocyte_pendulum_pdk1.json");
     write_json(&pend_path, &pend_json)?;
+
+    if export_only {
+        println!(
+            "\nExported annotated PDK-1 artifacts to {}/",
+            out_dir.display()
+        );
+        return Ok(());
+    }
 
     // 4. 310.15 K BAOAB Langevin physiological mission verification
     println!("\n--- 310.15 K BAOAB Langevin Clinical Mission Verification ---");

@@ -28,7 +28,8 @@ use steric_eda::{
     run_reversible_drc, synthesize_pendulum_program_core,
 };
 use steric_sim::{
-    BOLTZMANN_J_PER_K, CalibratedMaterial, CircuitSpec, MaterialPreset, MotionKind, SimWorld,
+    BOLTZMANN_J_PER_K, CalibratedMaterial, CircuitSpec, MaterialPreset, MotionKind, PortMetadata,
+    SimWorld,
 };
 use thiserror::Error;
 
@@ -489,6 +490,119 @@ pub fn apply_physiological_blood_temp_310k(spec: &mut CircuitSpec) {
     }
 }
 
+/// Human-readable port metadata for the stateful `PDK-1` Respirocyte Flight Controller.
+#[must_use]
+pub fn controller_io_metadata() -> Vec<PortMetadata> {
+    vec![
+        // Outputs
+        PortMetadata::new("mode", "Operating Mode")
+            .with_description("Active physiological state machine mode")
+            .with_value_labels(["Coast", "Lung Load", "Tissue Deliver", "Safe Fault"]),
+        PortMetadata::new("fault_lat", "Fault Latch")
+            .with_description("Sticky hardware failsafe latch; clears only on Safe Reset")
+            .with_value_labels(["Clear", "Tripped"]),
+        PortMetadata::new("o2_load", "O₂ Intake Rotors")
+            .with_description("Pulmonary oxygen sorting rotors pumping inward")
+            .with_value_labels(["Idle", "Loading"]),
+        PortMetadata::new("o2_rel", "O₂ Delivery Rotors")
+            .with_description("Peripheral tissue oxygen sorting rotors pumping outward")
+            .with_value_labels(["Idle", "Releasing"]),
+        PortMetadata::new("co2_up", "CO₂ Scrub Rotors")
+            .with_description("Tissue carbon-dioxide sorting rotors pumping inward")
+            .with_value_labels(["Idle", "Uptake"]),
+        PortMetadata::new("co2_vent", "CO₂ Vent Rotors")
+            .with_description("Pulmonary carbon-dioxide sorting rotors venting outward")
+            .with_value_labels(["Idle", "Venting"]),
+        PortMetadata::new("gluc_en", "Glucose Fuel Cell")
+            .with_description("Glucose-O₂ chemomechanical powerplant throttle")
+            .with_value_labels(["Standby", "Active"]),
+        PortMetadata::new("ballast", "Water Ballast Valve")
+            .with_description("Buoyancy trim valve for apheresis / excretion purge")
+            .with_value_labels(["Closed", "Venting"]),
+        PortMetadata::new("safe_lock", "Rotor Safety Lock")
+            .with_description("Global mechanical interlock locking all sorting rotors")
+            .with_value_labels(["Unlocked", "Locked"]),
+        // Inputs
+        PortMetadata::new("o2_env", "Ambient Blood O₂")
+            .with_description("Local blood oxygen partial pressure (pO₂)")
+            .with_value_labels(["Hypoxic", "Venous", "Capillary", "Alveolar"]),
+        PortMetadata::new("co2_env", "Ambient Blood CO₂")
+            .with_description("Local blood carbon-dioxide partial pressure (pCO₂)")
+            .with_value_labels(["Alveolar", "Arterial", "Venous", "Hypercapnic"]),
+        PortMetadata::new("cmd", "Acoustic Command")
+            .with_description("Physician external modulated acoustic command channel")
+            .with_value_labels(["Normal", "Boost", "Purge", "Safe Reset"]),
+        PortMetadata::new("o2_full", "O₂ Tank Full (1000 atm)")
+            .with_description("Internal O₂ pressure vessel upper safety limit switch")
+            .with_value_labels(["OK", "Full"]),
+        PortMetadata::new("o2_empty", "O₂ Tank Empty")
+            .with_description("Internal O₂ pressure vessel lower floor switch")
+            .with_value_labels(["OK", "Empty"]),
+        PortMetadata::new("co2_full", "CO₂ Tank Full (1000 atm)")
+            .with_description("Internal CO₂ pressure vessel upper safety limit switch")
+            .with_value_labels(["OK", "Full"]),
+        PortMetadata::new("co2_empty", "CO₂ Tank Empty")
+            .with_description("Internal CO₂ pressure vessel lower floor switch")
+            .with_value_labels(["OK", "Empty"]),
+        PortMetadata::new("fault_in", "Thermal / Pressure Trip")
+            .with_description("Hardware over-temperature (>313 K) or >1,050 atm trip sensor")
+            .with_value_labels(["OK", "Fault"]),
+    ]
+}
+
+/// Human-readable port metadata for the 2-Tier 3D Mirror Reversible `PDK-1` Decision Core.
+#[must_use]
+pub fn reversible_core_io_metadata() -> Vec<PortMetadata> {
+    vec![
+        PortMetadata::new("o2_load", "O₂ Intake Rotors")
+            .with_description("Pulmonary oxygen sorting rotors pumping inward")
+            .with_value_labels(["Idle", "Loading"]),
+        PortMetadata::new("o2_rel", "O₂ Delivery Rotors")
+            .with_description("Peripheral tissue oxygen sorting rotors pumping outward")
+            .with_value_labels(["Idle", "Releasing"]),
+        PortMetadata::new("safe_lock", "Rotor Safety Lock")
+            .with_description("Global mechanical safety interlock")
+            .with_value_labels(["Unlocked", "Locked"]),
+        PortMetadata::new("o2_hi", "High Blood O₂ (Alveoli)")
+            .with_description("Ambient blood pO₂ above pulmonary loading threshold")
+            .with_value_labels(["Low", "High"]),
+        PortMetadata::new("co2_hi", "High Blood CO₂ (Tissue)")
+            .with_description("Ambient blood pCO₂ above peripheral tissue threshold")
+            .with_value_labels(["Low", "High"]),
+        PortMetadata::new("tank_full", "O₂ Tank Full")
+            .with_description("Internal 1,000 atm O₂ tank upper limit switch")
+            .with_value_labels(["OK", "Full"]),
+        PortMetadata::new("tank_empty", "O₂ Tank Empty")
+            .with_description("Internal O₂ tank empty floor switch")
+            .with_value_labels(["OK", "Empty"]),
+        PortMetadata::new("boost", "Acoustic Boost Override")
+            .with_description("Physician emergency hypoxia delivery override")
+            .with_value_labels(["Off", "Boost"]),
+        PortMetadata::new("fault", "Hardware Fault Trip")
+            .with_description("Over-temperature or over-pressure failsafe sensor")
+            .with_value_labels(["OK", "Fault"]),
+    ]
+}
+
+/// Human-readable port metadata for the 2-Tier 3D Mirror `PDK-1` Pendulum Inventory Core.
+#[must_use]
+pub fn pendulum_core_io_metadata() -> Vec<PortMetadata> {
+    vec![
+        PortMetadata::new("r0", "O₂ Tank Inventory")
+            .with_description("4-bit quantized O₂ pressure register (0..15 bins)"),
+        PortMetadata::new("r1", "CO₂ Tank Inventory")
+            .with_description("4-bit quantized CO₂ pressure register (0..15 bins)"),
+        PortMetadata::new("r2", "Exchange Quantum")
+            .with_description("Gas-exchange quantum per capillary transit"),
+        PortMetadata::new("r3", "Telemetry Ledger")
+            .with_description("Bijective metabolic acoustic checksum register"),
+        PortMetadata::new("br", "Branch Offset")
+            .with_description("Zero-history reversible Pendulum branch offset"),
+        PortMetadata::new("imm", "Immediate Operand")
+            .with_description("4-bit instruction immediate value"),
+    ]
+}
+
 /// Synthesizes the stateful `PDK-1` Respirocyte Flight Controller from `rtl/respirocyte_controller.v`
 /// and configures its BAOAB Langevin bath for human blood temperature (`310.15 K`).
 ///
@@ -510,6 +624,7 @@ pub fn synthesize_respirocyte_controller(
     );
     apply_physiological_blood_temp_310k(&mut layout.spec);
     layout.spec.name = "respirocyte_controller_pdk1".to_owned();
+    layout.spec.io_metadata = controller_io_metadata();
     let drc = run_full_drc(&layout.spec, rules);
     let audit = Pdk1Audit::from_spec(&layout.spec, &drc);
 
@@ -542,6 +657,7 @@ pub fn synthesize_respirocyte_reversible_core(
     );
     apply_physiological_blood_temp_310k(&mut layout.spec);
     layout.spec.name = "respirocyte_rev_core_pdk1".to_owned();
+    layout.spec.io_metadata = reversible_core_io_metadata();
     let drc = run_reversible_drc(&layout.spec, rules, &layout.audit);
     let audit = Pdk1Audit::from_spec(&layout.spec, &drc);
 
@@ -568,6 +684,7 @@ pub fn synthesize_respirocyte_pendulum_core(
     .map_err(|e| RespirocyteError::Eda(e.to_string()))?;
     apply_physiological_blood_temp_310k(&mut layout.spec);
     layout.spec.name = "respirocyte_pendulum_pdk1".to_owned();
+    layout.spec.io_metadata = pendulum_core_io_metadata();
     let drc = run_reversible_drc(&layout.spec, rules, &layout.audit);
     let audit = Pdk1Audit::from_spec(&layout.spec, &drc);
 

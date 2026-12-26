@@ -89810,5 +89810,88 @@
       ]
     }
   ],
-  "steric_wall_law": "Linear"
+  "steric_wall_law": "Linear",
+  "io_metadata": [
+    {
+      "port": "o2_load",
+      "label": "O₂ Intake Rotors",
+      "description": "Pulmonary oxygen sorting rotors pumping inward",
+      "value_labels": [
+        "Idle",
+        "Loading"
+      ]
+    },
+    {
+      "port": "o2_rel",
+      "label": "O₂ Delivery Rotors",
+      "description": "Peripheral tissue oxygen sorting rotors pumping outward",
+      "value_labels": [
+        "Idle",
+        "Releasing"
+      ]
+    },
+    {
+      "port": "safe_lock",
+      "label": "Rotor Safety Lock",
+      "description": "Global mechanical safety interlock",
+      "value_labels": [
+        "Unlocked",
+        "Locked"
+      ]
+    },
+    {
+      "port": "o2_hi",
+      "label": "High Blood O₂ (Alveoli)",
+      "description": "Ambient blood pO₂ above pulmonary loading threshold",
+      "value_labels": [
+        "Low",
+        "High"
+      ]
+    },
+    {
+      "port": "co2_hi",
+      "label": "High Blood CO₂ (Tissue)",
+      "description": "Ambient blood pCO₂ above peripheral tissue threshold",
+      "value_labels": [
+        "Low",
+        "High"
+      ]
+    },
+    {
+      "port": "tank_full",
+      "label": "O₂ Tank Full",
+      "description": "Internal 1,000 atm O₂ tank upper limit switch",
+      "value_labels": [
+        "OK",
+        "Full"
+      ]
+    },
+    {
+      "port": "tank_empty",
+      "label": "O₂ Tank Empty",
+      "description": "Internal O₂ tank empty floor switch",
+      "value_labels": [
+        "OK",
+        "Empty"
+      ]
+    },
+    {
+      "port": "boost",
+      "label": "Acoustic Boost Override",
+      "description": "Physician emergency hypoxia delivery override",
+      "value_labels": [
+        "Off",
+        "Boost"
+      ]
+    },
+    {
+      "port": "fault",
+      "label": "Hardware Fault Trip",
+      "description": "Over-temperature or over-pressure failsafe sensor",
+      "value_labels": [
+        "OK",
+        "Fault"
+      ]
+    }
+  ]
 }

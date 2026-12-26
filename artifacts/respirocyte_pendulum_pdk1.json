@@ -199774,5 +199774,37 @@
       ]
     }
   ],
-  "steric_wall_law": "Linear"
+  "steric_wall_law": "Linear",
+  "io_metadata": [
+    {
+      "port": "r0",
+      "label": "O₂ Tank Inventory",
+      "description": "4-bit quantized O₂ pressure register (0..15 bins)"
+    },
+    {
+      "port": "r1",
+      "label": "CO₂ Tank Inventory",
+      "description": "4-bit quantized CO₂ pressure register (0..15 bins)"
+    },
+    {
+      "port": "r2",
+      "label": "Exchange Quantum",
+      "description": "Gas-exchange quantum per capillary transit"
+    },
+    {
+      "port": "r3",
+      "label": "Telemetry Ledger",
+      "description": "Bijective metabolic acoustic checksum register"
+    },
+    {
+      "port": "br",
+      "label": "Branch Offset",
+      "description": "Zero-history reversible Pendulum branch offset"
+    },
+    {
+      "port": "imm",
+      "label": "Immediate Operand",
+      "description": "4-bit instruction immediate value"
+    }
+  ]
 }
