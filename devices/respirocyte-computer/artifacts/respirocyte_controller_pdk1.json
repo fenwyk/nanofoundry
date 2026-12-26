@@ -85376,13 +85376,13 @@
         "clutch_rod_name": "o2_load",
         "invert_clutch": false,
         "mount_pos": [
-          232.0,
-          -145.0,
-          4.0
+          -234.0,
+          -132.0,
+          3.5
         ],
         "axis": "Z",
-        "radius_stroke": 24.0,
-        "thickness_stroke": 9.0,
+        "radius_stroke": 16.5,
+        "thickness_stroke": 7.5,
         "pocket_count": 12,
         "inertia_kg_m2": 0.0,
         "target_omega_rad_per_t0": 0.045,
@@ -85404,13 +85404,13 @@
         "clutch_rod_name": "o2_rel",
         "invert_clutch": false,
         "mount_pos": [
-          232.0,
-          -50.0,
-          4.0
+          -234.0,
+          -62.0,
+          3.5
         ],
         "axis": "Z",
-        "radius_stroke": 24.0,
-        "thickness_stroke": 9.0,
+        "radius_stroke": 16.5,
+        "thickness_stroke": 7.5,
         "pocket_count": 12,
         "inertia_kg_m2": 0.0,
         "target_omega_rad_per_t0": 0.045,
@@ -85432,13 +85432,13 @@
         "clutch_rod_name": "co2_up",
         "invert_clutch": false,
         "mount_pos": [
-          232.0,
-          45.0,
-          4.0
+          -234.0,
+          -22.0,
+          3.5
         ],
         "axis": "Z",
-        "radius_stroke": 24.0,
-        "thickness_stroke": 9.0,
+        "radius_stroke": 16.5,
+        "thickness_stroke": 7.5,
         "pocket_count": 10,
         "inertia_kg_m2": 0.0,
         "target_omega_rad_per_t0": 0.045,
@@ -85460,13 +85460,13 @@
         "clutch_rod_name": "co2_vent",
         "invert_clutch": false,
         "mount_pos": [
-          232.0,
-          140.0,
-          4.0
+          -234.0,
+          18.0,
+          3.5
         ],
         "axis": "Z",
-        "radius_stroke": 24.0,
-        "thickness_stroke": 9.0,
+        "radius_stroke": 16.5,
+        "thickness_stroke": 7.5,
         "pocket_count": 10,
         "inertia_kg_m2": 0.0,
         "target_omega_rad_per_t0": 0.045,
@@ -85487,16 +85487,16 @@
         "label": "Water Ballast Valve",
         "drive_rod_name": "ballast",
         "mount_pos": [
-          35.0,
-          278.0,
-          5.0
+          -230.0,
+          -96.0,
+          3.5
         ],
-        "axis": "Y",
-        "stroke_length": 22.0,
+        "axis": "X",
+        "stroke_length": -18.0,
         "housing_size": [
-          30.0,
-          38.0,
-          14.0
+          26.0,
+          20.0,
+          11.0
         ],
         "mass_kg": 0.0,
         "coupling_stiffness_npm": 22.75,
@@ -85514,23 +85514,23 @@
         "label": "Glucose Fuel-Cell Arm",
         "trigger_rod_name": "gluc_en",
         "base_pos": [
-          152.0,
-          278.0,
-          0.0
+          -252.0,
+          -189.0,
+          -1.0
         ],
-        "pedestal_height": 20.0,
-        "upper_len": 36.0,
-        "forearm_len": 34.0,
-        "wrist_len": 11.0,
+        "pedestal_height": 16.0,
+        "upper_len": 28.0,
+        "forearm_len": 26.0,
+        "wrist_len": 8.5,
         "home_tip": [
-          122.0,
-          254.0,
-          24.0
+          -226.0,
+          -205.0,
+          8.5
         ],
         "work_tip": [
-          100.0,
-          232.0,
-          10.0
+          -218.0,
+          -173.0,
+          8.0
         ],
         "tip_mass_kg": 0.0,
         "stiffness_npm": 560.0,
@@ -85544,13 +85544,13 @@
     {
       "CustomVisualRig": {
         "id": "rotor_manifold_spine",
-        "label": "Diamondoid Gas Manifold",
+        "label": "Diamondoid Hull Bulkhead",
         "attach_to": {
           "WorldStatic": {
             "position": [
-              232.0,
-              -2.5,
-              -5.5
+              -234.0,
+              -88.0,
+              -4.0
             ],
             "euler_rad": [
               0.0,
@@ -85568,9 +85568,9 @@
               0.0
             ],
             "size": [
-              22.0,
-              340.0,
-              5.0
+              48.0,
+              266.0,
+              4.5
             ],
             "local_euler_rad": [
               0.0,
@@ -85578,23 +85578,95 @@
               0.0
             ],
             "color_rgb": [
-              0.22,
-              0.26,
-              0.33
+              0.2,
+              0.24,
+              0.31
             ],
             "glow": 0.0
           },
           {
             "shape": "Box",
             "local_center": [
-              -26.0,
-              0.0,
-              1.5
+              35.0,
+              24.0,
+              1.4
             ],
             "size": [
-              30.0,
-              310.0,
-              2.2
+              28.0,
+              206.0,
+              1.8
+            ],
+            "local_euler_rad": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color_rgb": [
+              0.26,
+              0.32,
+              0.4
+            ],
+            "glow": 0.03
+          },
+          {
+            "shape": "Box",
+            "local_center": [
+              8.0,
+              -117.0,
+              5.2
+            ],
+            "size": [
+              15.0,
+              15.0,
+              5.8
+            ],
+            "local_euler_rad": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color_rgb": [
+              0.28,
+              0.33,
+              0.42
+            ],
+            "glow": 0.04
+          },
+          {
+            "shape": "Octahedron",
+            "local_center": [
+              8.0,
+              -117.0,
+              9.2
+            ],
+            "size": [
+              6.5,
+              6.5,
+              5.8
+            ],
+            "local_euler_rad": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color_rgb": [
+              0.98,
+              0.82,
+              0.3
+            ],
+            "glow": 0.48
+          },
+          {
+            "shape": "CylinderZ",
+            "local_center": [
+              16.0,
+              -85.0,
+              5.6
+            ],
+            "size": [
+              16.5,
+              16.5,
+              6.8
             ],
             "local_euler_rad": [
               0.0,
@@ -85604,9 +85676,57 @@
             "color_rgb": [
               0.28,
               0.34,
-              0.42
+              0.43
             ],
-            "glow": 0.04
+            "glow": 0.05
+          },
+          {
+            "shape": "CylinderZ",
+            "local_center": [
+              16.0,
+              -85.0,
+              6.4
+            ],
+            "size": [
+              9.0,
+              9.0,
+              7.6
+            ],
+            "local_euler_rad": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color_rgb": [
+              0.96,
+              0.62,
+              0.22
+            ],
+            "glow": 0.56
+          },
+          {
+            "shape": "Box",
+            "local_center": [
+              36.0,
+              -85.0,
+              4.4
+            ],
+            "size": [
+              28.0,
+              4.2,
+              3.0
+            ],
+            "local_euler_rad": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "color_rgb": [
+              0.68,
+              0.54,
+              0.24
+            ],
+            "glow": 0.2
           }
         ]
       }

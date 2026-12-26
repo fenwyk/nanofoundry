@@ -613,13 +613,18 @@ pub fn pendulum_core_io_metadata() -> Vec<PortMetadata> {
     ]
 }
 
-/// Builds the closed-loop Freitas Respirocyte external nanomechanical manifold coupled directly
-/// to the 610-bar `PDK-1` flight controller's output rods:
+/// Builds the closed-loop Freitas Respirocyte external nanomechanical bulkhead bolted directly
+/// onto the `-X` output edge of the 610-bar `PDK-1` flight controller (`X ≈ -186.6`, where all
+/// 6 driving output rods exit along `Axis::X` in monotonic `Y` order):
 ///
-/// - Four diamondoid molecular sorting rotor banks (`o2_load`, `o2_rel`, `co2_up`, `co2_vent`)
-///   along the `+X` hull sector, unified by a data-driven custom diamondoid manifold spine.
-/// - A reciprocating diamondoid water-ballast apheresis valve piston driven by `ballast`.
-/// - A side-mounted Drexlerian 3-DOF articulated glucose fuel-cell feeder arm triggered by `gluc_en`.
+/// - **Glucose Fuel-Cell Station (`gluc_en`, `Y = -135.3`):** South `-X` bulkhead deck carrying
+///   the serum glucose intake hopper, chemomechanical fuel-cell reactor chamber, and a 3-DOF
+///   Drexlerian articulated feeder arm facing `+X` toward the computer.
+/// - **O₂ Intake Rotor Bank (`o2_load`, `Y = -132.9`):** Directly inline along `Axis::X`.
+/// - **Water Ballast Valve (`ballast`, `Y = -108.9`):** Coaxial `Axis::X` reciprocating piston
+///   extending outward (`-X`) from the hull bulkhead during acoustic apheresis `PURGE`.
+/// - **O₂ Delivery (`o2_rel`), CO₂ Scrub (`co2_up`), and CO₂ Vent (`co2_vent`) Rotor Banks:**
+///   Mounted monotonically along the same `-X` diamondoid hull bulkhead with non-crossing pushrods.
 #[must_use]
 pub fn respirocyte_coupled_mechanisms(spec: &CircuitSpec) -> Vec<ExternalMechanismSpec> {
     let k0 = spec.scale.stiffness_npm();
@@ -629,10 +634,10 @@ pub fn respirocyte_coupled_mechanisms(spec: &CircuitSpec) -> Vec<ExternalMechani
             label: "O₂ Intake Rotor Bank".to_owned(),
             clutch_rod_name: "o2_load".to_owned(),
             invert_clutch: false,
-            mount_pos: [232.0, -145.0, 4.0],
+            mount_pos: [-234.0, -132.0, 3.5],
             axis: Axis::Z,
-            radius_stroke: 24.0,
-            thickness_stroke: 9.0,
+            radius_stroke: 16.5,
+            thickness_stroke: 7.5,
             pocket_count: 12,
             inertia_kg_m2: 0.0,
             target_omega_rad_per_t0: 0.045,
@@ -647,10 +652,10 @@ pub fn respirocyte_coupled_mechanisms(spec: &CircuitSpec) -> Vec<ExternalMechani
             label: "O₂ Delivery Rotor Bank".to_owned(),
             clutch_rod_name: "o2_rel".to_owned(),
             invert_clutch: false,
-            mount_pos: [232.0, -50.0, 4.0],
+            mount_pos: [-234.0, -62.0, 3.5],
             axis: Axis::Z,
-            radius_stroke: 24.0,
-            thickness_stroke: 9.0,
+            radius_stroke: 16.5,
+            thickness_stroke: 7.5,
             pocket_count: 12,
             inertia_kg_m2: 0.0,
             target_omega_rad_per_t0: 0.045,
@@ -665,10 +670,10 @@ pub fn respirocyte_coupled_mechanisms(spec: &CircuitSpec) -> Vec<ExternalMechani
             label: "CO₂ Scrub Rotor Bank".to_owned(),
             clutch_rod_name: "co2_up".to_owned(),
             invert_clutch: false,
-            mount_pos: [232.0, 45.0, 4.0],
+            mount_pos: [-234.0, -22.0, 3.5],
             axis: Axis::Z,
-            radius_stroke: 24.0,
-            thickness_stroke: 9.0,
+            radius_stroke: 16.5,
+            thickness_stroke: 7.5,
             pocket_count: 10,
             inertia_kg_m2: 0.0,
             target_omega_rad_per_t0: 0.045,
@@ -683,10 +688,10 @@ pub fn respirocyte_coupled_mechanisms(spec: &CircuitSpec) -> Vec<ExternalMechani
             label: "CO₂ Vent Rotor Bank".to_owned(),
             clutch_rod_name: "co2_vent".to_owned(),
             invert_clutch: false,
-            mount_pos: [232.0, 140.0, 4.0],
+            mount_pos: [-234.0, 18.0, 3.5],
             axis: Axis::Z,
-            radius_stroke: 24.0,
-            thickness_stroke: 9.0,
+            radius_stroke: 16.5,
+            thickness_stroke: 7.5,
             pocket_count: 10,
             inertia_kg_m2: 0.0,
             target_omega_rad_per_t0: 0.045,
@@ -696,58 +701,109 @@ pub fn respirocyte_coupled_mechanisms(spec: &CircuitSpec) -> Vec<ExternalMechani
             color_rgb: [0.94, 0.42, 0.34],
             quanta_unit: "CO₂".to_owned(),
         }),
+        // Coaxial Axis::X water-ballast valve bolted directly inline between O2 intake & delivery.
         ExternalMechanismSpec::LinearValve(LinearValveSpec {
             id: "water_ballast_valve".to_owned(),
             label: "Water Ballast Valve".to_owned(),
             drive_rod_name: "ballast".to_owned(),
-            mount_pos: [35.0, 278.0, 5.0],
-            axis: Axis::Y,
-            stroke_length: 22.0,
-            housing_size: [30.0, 38.0, 14.0],
+            mount_pos: [-230.0, -96.0, 3.5],
+            axis: Axis::X,
+            stroke_length: -18.0,
+            housing_size: [26.0, 20.0, 11.0],
             mass_kg: 0.0,
             coupling_stiffness_npm: 0.65 * k0,
             return_stiffness_npm: 0.04 * k0,
             color_rgb: [0.28, 0.66, 0.98],
         }),
+        // 3-DOF glucose fuel-cell feeder arm bolted onto the south -X bulkhead, facing +X toward the die,
+        // picking serum glucose from the intake hopper and feeding the catalytic fuel-cell reactor.
         ExternalMechanismSpec::ArticulatedArm(ArticulatedArmSpec {
             id: "glucose_feeder_arm".to_owned(),
             label: "Glucose Fuel-Cell Arm".to_owned(),
             trigger_rod_name: Some("gluc_en".to_owned()),
-            base_pos: [152.0, 278.0, 0.0],
-            pedestal_height: 20.0,
-            upper_len: 36.0,
-            forearm_len: 34.0,
-            wrist_len: 11.0,
-            home_tip: [122.0, 254.0, 24.0],
-            work_tip: [100.0, 232.0, 10.0],
+            base_pos: [-252.0, -189.0, -1.0],
+            pedestal_height: 16.0,
+            upper_len: 28.0,
+            forearm_len: 26.0,
+            wrist_len: 8.5,
+            home_tip: [-226.0, -205.0, 8.5],
+            work_tip: [-218.0, -173.0, 8.0],
             tip_mass_kg: 0.0,
             stiffness_npm: 16.0 * k0,
             color_rgb: [0.96, 0.78, 0.28],
         }),
-        // Data-driven custom diamondoid hull manifold spine unifying the 4 sorting rotor banks.
+        // Unified diamondoid hull bulkhead, linkage bridge deck, glucose intake hopper, and
+        // chemomechanical fuel-cell reactor chamber physically anchoring every actuator to the die.
         ExternalMechanismSpec::CustomVisualRig(CustomVisualRigSpec {
             id: "rotor_manifold_spine".to_owned(),
-            label: "Diamondoid Gas Manifold".to_owned(),
+            label: "Diamondoid Hull Bulkhead".to_owned(),
             attach_to: RigAttachment::WorldStatic {
-                position: [232.0, -2.5, -5.5],
+                position: [-234.0, -88.0, -4.0],
                 euler_rad: [0.0, 0.0, 0.0],
             },
             primitives: vec![
+                // Main structural diamondoid bulkhead chassis supporting all 6 actuators.
                 RigidVisualPrimitive {
                     shape: VisualShape::Box,
                     local_center: [0.0, 0.0, 0.0],
-                    size: [22.0, 340.0, 5.0],
+                    size: [48.0, 266.0, 4.5],
                     local_euler_rad: [0.0; 3],
-                    color_rgb: [0.22, 0.26, 0.33],
+                    color_rgb: [0.20, 0.24, 0.31],
                     glow: 0.0,
                 },
+                // Linkage guide bridge bolting the bulkhead flush to the -X computer die edge.
                 RigidVisualPrimitive {
                     shape: VisualShape::Box,
-                    local_center: [-26.0, 0.0, 1.5],
-                    size: [30.0, 310.0, 2.2],
+                    local_center: [35.0, 24.0, 1.4],
+                    size: [28.0, 206.0, 1.8],
                     local_euler_rad: [0.0; 3],
-                    color_rgb: [0.28, 0.34, 0.42],
+                    color_rgb: [0.26, 0.32, 0.40],
+                    glow: 0.03,
+                },
+                // Serum glucose intake hopper housing directly beneath arm home_tip [-226, -205].
+                RigidVisualPrimitive {
+                    shape: VisualShape::Box,
+                    local_center: [8.0, -117.0, 5.2],
+                    size: [15.0, 15.0, 5.8],
+                    local_euler_rad: [0.0; 3],
+                    color_rgb: [0.28, 0.33, 0.42],
                     glow: 0.04,
+                },
+                // Golden glucose feedstock crystal payload inside the intake hopper.
+                RigidVisualPrimitive {
+                    shape: VisualShape::Octahedron,
+                    local_center: [8.0, -117.0, 9.2],
+                    size: [6.5, 6.5, 5.8],
+                    local_euler_rad: [0.0; 3],
+                    color_rgb: [0.98, 0.82, 0.30],
+                    glow: 0.48,
+                },
+                // Chemomechanical fuel-cell reactor vessel directly beneath arm work_tip [-218, -173].
+                RigidVisualPrimitive {
+                    shape: VisualShape::CylinderZ,
+                    local_center: [16.0, -85.0, 5.6],
+                    size: [16.5, 16.5, 6.8],
+                    local_euler_rad: [0.0; 3],
+                    color_rgb: [0.28, 0.34, 0.43],
+                    glow: 0.05,
+                },
+                // Glowing catalytic reaction core inside the fuel-cell chamber.
+                RigidVisualPrimitive {
+                    shape: VisualShape::CylinderZ,
+                    local_center: [16.0, -85.0, 6.4],
+                    size: [9.0, 9.0, 7.6],
+                    local_euler_rad: [0.0; 3],
+                    color_rgb: [0.96, 0.62, 0.22],
+                    glow: 0.56,
+                },
+                // Mechanical power drive shaft conduit feeding from the fuel-cell reactor into the die edge.
+                RigidVisualPrimitive {
+                    shape: VisualShape::Box,
+                    local_center: [36.0, -85.0, 4.4],
+                    size: [28.0, 4.2, 3.0],
+                    local_euler_rad: [0.0; 3],
+                    color_rgb: [0.68, 0.54, 0.24],
+                    glow: 0.20,
                 },
             ],
         }),
