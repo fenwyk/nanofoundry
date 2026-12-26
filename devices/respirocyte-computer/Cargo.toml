@@ -1,0 +1,17 @@
+[package]
+name = "respirocyte-computer"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "PDK-1 Merkle rotary diamondoid onboard computer for a Freitas-class respirocyte, synthesized and verified with steric"
+
+[lints]
+workspace = true
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+steric-eda = { workspace = true }
+steric-sim = { workspace = true }
+thiserror = { workspace = true }

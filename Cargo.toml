@@ -1,24 +1,31 @@
-[package]
-name = "respirocyte-computer"
+[workspace]
+resolver = "3"
+members = [
+    "devices/respirocyte-computer",
+]
+
+[workspace.package]
 version = "0.1.0"
 edition = "2024"
 license = "MIT OR Apache-2.0"
-repository = "https://github.com/fenwyk/respirocyte-computer"
-description = "PDK-1 Merkle rotary diamondoid onboard computer for a Freitas-class respirocyte, synthesized and verified with steric"
+repository = "https://github.com/fenwyk/nanofoundry"
 
-[lints.rust]
+[workspace.lints.rust]
 unsafe_code = "forbid"
 missing_docs = "warn"
 
-[lints.clippy]
+[workspace.lints.clippy]
 all = { level = "warn", priority = -1 }
 unwrap_used = "deny"
 expect_used = "deny"
 panic = "deny"
 
-[dependencies]
+[workspace.dependencies]
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 steric-eda = { path = "../steric/crates/steric-eda" }
 steric-sim = { path = "../steric/crates/steric-sim" }
 thiserror = "2.0"
+
+[profile.release]
+lto = "thin"

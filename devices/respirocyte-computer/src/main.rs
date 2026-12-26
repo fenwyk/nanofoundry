@@ -60,10 +60,10 @@ fn write_json(path: &PathBuf, content: &str) -> Result<(), String> {
 fn run() -> Result<(), String> {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let export_only = args.iter().any(|a| a == "--export-only");
-    let out_dir = args
-        .iter()
-        .find(|a| !a.starts_with('-'))
-        .map_or_else(|| PathBuf::from("artifacts"), PathBuf::from);
+    let out_dir = args.iter().find(|a| !a.starts_with('-')).map_or_else(
+        || PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("artifacts"),
+        PathBuf::from,
+    );
 
     println!(
         "=== Freitas-Class Respirocyte Computer (PDK-1 Merkle Rotary · {BLOOD_TEMP_K:.2} K) ==="
