@@ -1,0 +1,489 @@
+{
+  "blood_temp_k": 310.15,
+  "landauer_limit_310k_zj": 2.9681136706905535,
+  "freitas_power_budget_fw": 300.0,
+  "freitas_control_rate_hz": 10000.0,
+  "freitas_core_envelope_nm": 124.0,
+  "controller_pdk1": {
+    "total_rods": 610,
+    "rotary_rods": 610,
+    "linear_rods": 0,
+    "rotary_pivot_pads": 1220,
+    "sliding_sleeves": 0,
+    "drc_errors": 0,
+    "drc_warnings": 0,
+    "bbox_nm": [
+      148.91201171875,
+      190.0628662109375,
+      0.5920000076293945
+    ],
+    "volume_nm3": 16755.16532214942,
+    "equivalent_cube_nm": 25.588779528055614,
+    "mass_ag": 21.349999999999977,
+    "max_fanout": 6,
+    "interlock_count": 660
+  },
+  "reversible_core_pdk1": {
+    "total_rods": 558,
+    "rotary_rods": 558,
+    "linear_rods": 0,
+    "rotary_pivot_pads": 1116,
+    "sliding_sleeves": 0,
+    "drc_errors": 0,
+    "drc_warnings": 0,
+    "bbox_nm": [
+      190.582861328125,
+      54.18284912109375,
+      1.215999984741211
+    ],
+    "volume_nm3": 12556.807905649111,
+    "equivalent_cube_nm": 23.24304823535645,
+    "mass_ag": 19.52999999999998,
+    "max_fanout": 5,
+    "interlock_count": 952
+  },
+  "pendulum_core_pdk1": {
+    "total_rods": 1250,
+    "rotary_rods": 1250,
+    "linear_rods": 0,
+    "rotary_pivot_pads": 2500,
+    "sliding_sleeves": 0,
+    "drc_errors": 0,
+    "drc_warnings": 0,
+    "bbox_nm": [
+      442.58281250000005,
+      64.4508544921875,
+      1.215999984741211
+    ],
+    "volume_nm3": 34686.2055509491,
+    "equivalent_cube_nm": 32.61261306723149,
+    "mass_ag": 43.74999999999995,
+    "max_fanout": 5,
+    "interlock_count": 2104
+  },
+  "controller_physics": {
+    "scenarios": [
+      {
+        "name": "1. Pulmonary Alveolar Transit (load O2, vent CO2)",
+        "sensors": {
+          "o2_env": 3,
+          "co2_env": 0,
+          "o2_full": false,
+          "o2_empty": false,
+          "co2_full": false,
+          "co2_empty": false,
+          "cmd": "Normal",
+          "fault_in": false
+        },
+        "expected": {
+          "mode": 1,
+          "fault_lat": false,
+          "o2_load": true,
+          "o2_rel": false,
+          "co2_up": false,
+          "co2_vent": true,
+          "gluc_en": true,
+          "ballast": false,
+          "safe_lock": false
+        },
+        "measured": {
+          "mode": 1,
+          "fault_lat": false,
+          "o2_load": true,
+          "o2_rel": false,
+          "co2_up": false,
+          "co2_vent": true,
+          "gluc_en": true,
+          "ballast": false,
+          "safe_lock": false
+        },
+        "matched": true,
+        "dissipation_zj": 1702325.2055950244,
+        "first_law_residual": 0.052785850490693065
+      },
+      {
+        "name": "2. Pulmonary Full O2 Tank Interlock (stop O2 load, finish CO2 vent)",
+        "sensors": {
+          "o2_env": 3,
+          "co2_env": 0,
+          "o2_full": true,
+          "o2_empty": false,
+          "co2_full": false,
+          "co2_empty": false,
+          "cmd": "Normal",
+          "fault_in": false
+        },
+        "expected": {
+          "mode": 1,
+          "fault_lat": false,
+          "o2_load": false,
+          "o2_rel": false,
+          "co2_up": false,
+          "co2_vent": true,
+          "gluc_en": true,
+          "ballast": false,
+          "safe_lock": false
+        },
+        "measured": {
+          "mode": 1,
+          "fault_lat": false,
+          "o2_load": false,
+          "o2_rel": false,
+          "co2_up": false,
+          "co2_vent": true,
+          "gluc_en": true,
+          "ballast": false,
+          "safe_lock": false
+        },
+        "matched": true,
+        "dissipation_zj": 2934591.381335676,
+        "first_law_residual": 0.07097945046609766
+      },
+      {
+        "name": "3. Systemic Arterial Coast (deadband, glucose fuel cell idle)",
+        "sensors": {
+          "o2_env": 2,
+          "co2_env": 1,
+          "o2_full": false,
+          "o2_empty": false,
+          "co2_full": false,
+          "co2_empty": false,
+          "cmd": "Normal",
+          "fault_in": false
+        },
+        "expected": {
+          "mode": 0,
+          "fault_lat": false,
+          "o2_load": false,
+          "o2_rel": false,
+          "co2_up": false,
+          "co2_vent": false,
+          "gluc_en": false,
+          "ballast": false,
+          "safe_lock": false
+        },
+        "measured": {
+          "mode": 0,
+          "fault_lat": false,
+          "o2_load": false,
+          "o2_rel": false,
+          "co2_up": false,
+          "co2_vent": false,
+          "gluc_en": false,
+          "ballast": false,
+          "safe_lock": false
+        },
+        "matched": true,
+        "dissipation_zj": 2306636.9887176272,
+        "first_law_residual": 0.018939493415984998
+      },
+      {
+        "name": "4. Hypoxic Active Tissue Transit (release O2, uptake CO2)",
+        "sensors": {
+          "o2_env": 0,
+          "co2_env": 3,
+          "o2_full": false,
+          "o2_empty": false,
+          "co2_full": false,
+          "co2_empty": false,
+          "cmd": "Normal",
+          "fault_in": false
+        },
+        "expected": {
+          "mode": 2,
+          "fault_lat": false,
+          "o2_load": false,
+          "o2_rel": true,
+          "co2_up": true,
+          "co2_vent": false,
+          "gluc_en": true,
+          "ballast": false,
+          "safe_lock": false
+        },
+        "measured": {
+          "mode": 2,
+          "fault_lat": false,
+          "o2_load": false,
+          "o2_rel": true,
+          "co2_up": true,
+          "co2_vent": false,
+          "gluc_en": true,
+          "ballast": false,
+          "safe_lock": false
+        },
+        "matched": true,
+        "dissipation_zj": 2914723.111907115,
+        "first_law_residual": 0.04362843443595921
+      },
+      {
+        "name": "5. Acoustic Physician BOOST Override (emergency capillary dump)",
+        "sensors": {
+          "o2_env": 2,
+          "co2_env": 1,
+          "o2_full": false,
+          "o2_empty": false,
+          "co2_full": false,
+          "co2_empty": false,
+          "cmd": "Boost",
+          "fault_in": false
+        },
+        "expected": {
+          "mode": 2,
+          "fault_lat": false,
+          "o2_load": false,
+          "o2_rel": true,
+          "co2_up": true,
+          "co2_vent": false,
+          "gluc_en": true,
+          "ballast": false,
+          "safe_lock": false
+        },
+        "measured": {
+          "mode": 2,
+          "fault_lat": false,
+          "o2_load": false,
+          "o2_rel": true,
+          "co2_up": true,
+          "co2_vent": false,
+          "gluc_en": true,
+          "ballast": false,
+          "safe_lock": false
+        },
+        "matched": true,
+        "dissipation_zj": 2306602.393998339,
+        "first_law_residual": 0.06448011270521192
+      },
+      {
+        "name": "6. Acoustic Apheresis PURGE (water-ballast trim, gas rotors locked)",
+        "sensors": {
+          "o2_env": 2,
+          "co2_env": 1,
+          "o2_full": false,
+          "o2_empty": false,
+          "co2_full": false,
+          "co2_empty": false,
+          "cmd": "Purge",
+          "fault_in": false
+        },
+        "expected": {
+          "mode": 0,
+          "fault_lat": false,
+          "o2_load": false,
+          "o2_rel": false,
+          "co2_up": false,
+          "co2_vent": false,
+          "gluc_en": true,
+          "ballast": true,
+          "safe_lock": false
+        },
+        "measured": {
+          "mode": 0,
+          "fault_lat": false,
+          "o2_load": false,
+          "o2_rel": false,
+          "co2_up": false,
+          "co2_vent": false,
+          "gluc_en": true,
+          "ballast": true,
+          "safe_lock": false
+        },
+        "matched": true,
+        "dissipation_zj": 4168857.2118252125,
+        "first_law_residual": 0.06883037252816848
+      },
+      {
+        "name": "7. Hardware Over-Temp / Over-Pressure Trip (instant SAFE_FAULT latch)",
+        "sensors": {
+          "o2_env": 0,
+          "co2_env": 3,
+          "o2_full": false,
+          "o2_empty": false,
+          "co2_full": false,
+          "co2_empty": false,
+          "cmd": "Boost",
+          "fault_in": true
+        },
+        "expected": {
+          "mode": 3,
+          "fault_lat": true,
+          "o2_load": false,
+          "o2_rel": false,
+          "co2_up": false,
+          "co2_vent": false,
+          "gluc_en": false,
+          "ballast": false,
+          "safe_lock": true
+        },
+        "measured": {
+          "mode": 3,
+          "fault_lat": true,
+          "o2_load": false,
+          "o2_rel": false,
+          "co2_up": false,
+          "co2_vent": false,
+          "gluc_en": false,
+          "ballast": false,
+          "safe_lock": true
+        },
+        "matched": true,
+        "dissipation_zj": 2306270.697560896,
+        "first_law_residual": 0.0015471044393962075
+      },
+      {
+        "name": "8. Fault Persistence Check (stays SAFE_LOCK even after fault_in clears)",
+        "sensors": {
+          "o2_env": 0,
+          "co2_env": 3,
+          "o2_full": false,
+          "o2_empty": false,
+          "co2_full": false,
+          "co2_empty": false,
+          "cmd": "Normal",
+          "fault_in": false
+        },
+        "expected": {
+          "mode": 3,
+          "fault_lat": true,
+          "o2_load": false,
+          "o2_rel": false,
+          "co2_up": false,
+          "co2_vent": false,
+          "gluc_en": false,
+          "ballast": false,
+          "safe_lock": true
+        },
+        "measured": {
+          "mode": 3,
+          "fault_lat": true,
+          "o2_load": false,
+          "o2_rel": false,
+          "co2_up": false,
+          "co2_vent": false,
+          "gluc_en": false,
+          "ballast": false,
+          "safe_lock": true
+        },
+        "matched": true,
+        "dissipation_zj": 3549376.1596645406,
+        "first_law_residual": 0.005237299352359059
+      },
+      {
+        "name": "9. Physician Acoustic SAFE_RESET (clears sticky fault latch safely)",
+        "sensors": {
+          "o2_env": 2,
+          "co2_env": 1,
+          "o2_full": false,
+          "o2_empty": false,
+          "co2_full": false,
+          "co2_empty": false,
+          "cmd": "SafeReset",
+          "fault_in": false
+        },
+        "expected": {
+          "mode": 3,
+          "fault_lat": false,
+          "o2_load": false,
+          "o2_rel": false,
+          "co2_up": false,
+          "co2_vent": false,
+          "gluc_en": false,
+          "ballast": false,
+          "safe_lock": true
+        },
+        "measured": {
+          "mode": 3,
+          "fault_lat": false,
+          "o2_load": false,
+          "o2_rel": false,
+          "co2_up": false,
+          "co2_vent": false,
+          "gluc_en": false,
+          "ballast": false,
+          "safe_lock": true
+        },
+        "matched": true,
+        "dissipation_zj": 4167756.4655554746,
+        "first_law_residual": 0.10413674837911913
+      },
+      {
+        "name": "10. Post-Reset Recovery in Alveoli (resumes normal O2 loading)",
+        "sensors": {
+          "o2_env": 3,
+          "co2_env": 0,
+          "o2_full": false,
+          "o2_empty": false,
+          "co2_full": false,
+          "co2_empty": true,
+          "cmd": "Normal",
+          "fault_in": false
+        },
+        "expected": {
+          "mode": 1,
+          "fault_lat": false,
+          "o2_load": true,
+          "o2_rel": false,
+          "co2_up": false,
+          "co2_vent": false,
+          "gluc_en": true,
+          "ballast": false,
+          "safe_lock": false
+        },
+        "measured": {
+          "mode": 1,
+          "fault_lat": false,
+          "o2_load": true,
+          "o2_rel": false,
+          "co2_up": false,
+          "co2_vent": false,
+          "gluc_en": true,
+          "ballast": false,
+          "safe_lock": false
+        },
+        "matched": true,
+        "dissipation_zj": 1097943.0102865172,
+        "first_law_residual": 0.010503304983302542
+      }
+    ],
+    "simulated_clock_mhz": 5000.0,
+    "mean_dissipation_per_step_zj": 2745508.2626446425,
+    "power_at_10khz_no_adiabatic_fw": 27455.08262644642,
+    "power_at_10khz_adiabatic_fw": 0.32946099151735697,
+    "freitas_power_margin_conservative": 0.010926938522888348,
+    "freitas_power_margin_adiabatic": 910.5782102406957
+  },
+  "reversible_energy": {
+    "vectors_verified": 6,
+    "bijective_gate_count": 69,
+    "period_reduced": 2400.0,
+    "dissipation_per_cycle_zj": -1395.8358036231587,
+    "dissipation_per_gate_kt": -4.72422066502437,
+    "landauer_ratio": -6.815609725495818,
+    "max_ancilla_residual": 0.04751150181551013,
+    "max_reset_residual": 0.042414989511331304,
+    "first_law_residual": 0.0029195414263081254
+  },
+  "pendulum_transit": {
+    "initial_regs": [
+      12,
+      2,
+      2,
+      0
+    ],
+    "post_transit_regs": [
+      10,
+      4,
+      2,
+      13
+    ],
+    "post_reverse_regs": [
+      12,
+      2,
+      2,
+      0
+    ],
+    "steps_each_way": 5,
+    "max_ancilla_residual": 0.04404544434493419,
+    "max_end_residual": 0.04472821305480465,
+    "exact_bijection_verified": true
+  }
+}

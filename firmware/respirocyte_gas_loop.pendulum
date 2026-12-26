@@ -1,0 +1,19 @@
+; Reversible Respirocyte Gas-Inventory & Metabolic Ledger Firmware (Pendulum ISA)
+; Synthesizes onto a 2-Tier 3D Mirror PDK-1 Merkle Rotary Microcontroller.
+;
+; Registers (4-bit quantized physiological telemetry):
+;   R0 = O2 tank inventory  (init 12 ~ 800 atm, 0..15 scale)
+;   R1 = CO2 tank inventory (init  2 ~ 133 atm, 0..15 scale)
+;   R2 = Metabolic gas-exchange quantum per capillary transit (init 2)
+;   R3 = Bijective metabolic ledger / acoustic checksum (init 0)
+;
+; Forward (DIR = +1): Peripheral tissue transit (release O2, uptake CO2, update ledger)
+; Reverse (DIR = -1): Exact bijective pulmonary recharge back to initial tank inventory!
+.init R0=12, R1=2, R2=2, R3=0
+
+transit:
+    SUB  R0, R2     ; release O2 quantum into hypoxic peripheral tissue
+    ADD  R1, R2     ; uptake CO2 quantum from peripheral tissue
+    XOR  R3, R0     ; fold new O2 level into bijective telemetry ledger
+    ADD  R3, R1     ; accumulate CO2 balance into acoustic telemetry word
+    ROTL R3         ; diffuse telemetry bits reversibly

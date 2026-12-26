@@ -1,0 +1,33 @@
+{
+  "name": "eutactic-pdk1-rotary-diamond-310k",
+  "source": "Derived from steric/eutactic 2,215-atom Two-Scale Conservative Neural Delta-Solver interlock calibration (eutactic-twoscale-airebo-ch-d56-h48-v1, k1 = 153.06 N/m, M0 = 1.522e-23 kg) with BAOAB Langevin bath at human core blood temperature 310.15 K (37.0 C) and PDK-1 covalent rotary joint damping (0.30x sliding-slab C(100):2H drag, zero sliding sleeves)",
+  "scale": {
+    "length_m": 4e-10,
+    "mass_kg": 1.5216315861792034e-23,
+    "time_s": 1e-12
+  },
+  "regime": {
+    "Nanoscale": {
+      "temp_k": 310.15,
+      "drag_kgps": 1.0206036018114696e-13
+    }
+  },
+  "steric_stiffness_npm": 153.05779905881784,
+  "steric_onset_stroke": 0.3748063869435276,
+  "pmf_fit": {
+    "onset_m": 1.4992255477741104e-10,
+    "onset_stroke": 0.3748063869435276,
+    "stiffness_npm": 153.05779905881784,
+    "rmse_n": 4.272699005382516e-9,
+    "r_squared": 0.9045177573246174,
+    "active_samples": 16
+  },
+  "drag_fit": {
+    "drag_kgps": 1.0206036018114696e-13,
+    "damping_time_s": 1.4909134001471866e-10,
+    "rmse_n": 0.0,
+    "r_squared": 1.0
+  },
+  "macro_fit": null,
+  "incline_fit": null
+}
