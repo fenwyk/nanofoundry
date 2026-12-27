@@ -7,6 +7,7 @@ A workspace of diamondoid nanomechanical computers, mechanisms, and atomistic de
 | Device | Toolchain | Status | Description |
 | :--- | :--- | :--- | :--- |
 | [`devices/respirocyte-computer`](devices/respirocyte-computer/) | `steric` (`PDK-1`) | Verified (`310.15 K`) | Closed-loop Freitas-class respirocyte computer & coupled nanomechanical manifold: 6-DOF Stewart hexapod input actuator → 610-bar stateful flight controller → 4 molecular sorting rotors, water-ballast valve & 3-DOF glucose arm, plus sub-Landauer reversible decision core (`558` bars) and bijective Pendulum inventory core (`1,250` bars) — all `0` sliding sleeves, `0` DRC issues |
+| [`devices/helical-molecular-injector`](devices/helical-molecular-injector/) | `eutactic` (Atomistic) | Verified (`300 K`) | 7-part, 6-element (`C, H, F, Si, N, Ge`) `7,877`-atom Diamondoid Helical-Screw Molecular Injector & Dual-Port Rotary Valve: cutaway fluorinated pressure chamber, coaxial `(10,10)` CNT torque axle, meshed counter-rotating intake & exhaust shutter gears (`-1:1`), twisting & plunging helical lead-screw piston (`3.56 Å` stroke), and cantilevered `Si`-doped compliant check-valve flexure (`11.24°` lift) — `0` static & `0` swept DRC errors (`3.385 Å` worst gap), `4.08e-7` NVE First-Law residual |
 
 ## Workspace Layout
 
@@ -31,6 +32,10 @@ cargo run --release -p respirocyte-computer
 # Inspect an exported PDK-1 circuit live in steric
 cargo run --release --manifest-path ../steric/Cargo.toml -p steric-app -- \
   --load devices/respirocyte-computer/artifacts/respirocyte_controller_pdk1.json
+
+# Open the atomistic Helical Molecular Injector live in eutactic (Design, Design Sweep & Simulate)
+cargo run --release --manifest-path ../eutactic/Cargo.toml -p eutactic-app -- \
+  --recipe devices/helical-molecular-injector/recipes/helical_molecular_injector.eutactic.toml
 ```
 
 ## License

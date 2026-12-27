@@ -1,0 +1,537 @@
+schema_version = 1
+name = "Diamondoid Helical Molecular Injector & Dual-Port Valve"
+description = "7-part, 6-element (C, H, F, Si, N, Ge) atomistic rotary-to-helical molecular pump with a cutaway fluorinated pressure chamber, coaxial (10,10) CNT torque axle, meshed counter-rotating intake & exhaust shutter gears, twisting helical lead-screw plunger, and cantilevered Si-doped compliant check-valve flexure."
+
+# ── Parametric Design Knobs (tunable in Inspector & Design Sweep) ──────────────
+
+[params.bore_radius]
+value = 13.0
+min = 11.4
+max = 14.8
+step = 0.2
+unit = "Å"
+label = "Chamber bore radius"
+
+[params.gear_center_dist]
+value = 33.4
+min = 31.6
+max = 36.6
+step = 0.4
+unit = "Å"
+label = "Gear mesh center distance"
+
+[params.chamber_half_len]
+value = 15.0
+min = 12.0
+max = 20.0
+step = 1.0
+unit = "Å"
+label = "Chamber half-height"
+
+[params.plunger_pitch]
+value = 10.0
+min = 6.0
+max = 16.0
+step = 1.0
+unit = "Å/rev"
+label = "Helical screw pitch"
+
+[locals]
+housing_outer = "bore_radius + 5.8"
+collar_outer = "bore_radius + 7.6"
+bore_fluorine_r = "bore_radius + 1.5"
+pinion_z = "-chamber_half_len - 10.0"
+gear_half_t = "4.0"
+flexure_z_lo = "chamber_half_len + 4.8"
+flexure_z_hi = "chamber_half_len + 8.4"
+flexure_mid_z = "chamber_half_len + 6.6"
+cnt_z_center = "-chamber_half_len + 1.5"
+intake_port_x = "-gear_center_dist - 4.4"
+exhaust_port_x = "gear_center_dist + 4.4"
+exhaust_si_x = "gear_center_dist - 3.0"
+
+# ── Part 0: Frozen Anchor Cutaway Fluorinated Pressure Chamber ─────────────────
+
+[[parts]]
+id = "manifold_housing"
+name = "Cutaway Fluorinated Pressure Chamber"
+kind = "crystal"
+frozen = true
+motif = { type = "cubic_diamond" }
+
+[parts.volume]
+op = "subtract"
+[parts.volume.base]
+op = "union"
+items = [
+  { op = "tube", center = [0.0, 0.0, 0.0], axis = [0.0, 0.0, 1.0], inner_radius = "bore_radius", outer_radius = "housing_outer", half_length = "chamber_half_len" },
+  { op = "tube", center = [0.0, 0.0, "-chamber_half_len + 2.0"], axis = [0.0, 0.0, 1.0], inner_radius = "bore_radius", outer_radius = "collar_outer", half_length = 2.0 },
+  { op = "tube", center = [0.0, 0.0, "chamber_half_len - 2.0"], axis = [0.0, 0.0, 1.0], inner_radius = "bore_radius", outer_radius = "collar_outer", half_length = 2.0 },
+]
+# Front (-Y) precision inspection cutaway window revealing the helical plunger stroke
+[parts.volume.cut]
+op = "aabb"
+min = [-14.0, -24.0, -10.5]
+max = [14.0, -3.5, 10.5]
+
+# Silicon structural reinforcement hoop band (bulk 4-coordinated interior atoms)
+[[parts.substitutions]]
+from = "C"
+to = "Si"
+only_bond_count = 4
+volume = { op = "tube", center = [0.0, 0.0, 0.0], axis = [0.0, 0.0, 1.0], inner_radius = "housing_outer - 2.6", outer_radius = "housing_outer + 1.0", half_length = 3.6 }
+
+[parts.passivation]
+default = "hydrogen"
+reconstruct_100_dimers = true
+concave_policy = "fill_carbon"
+
+# Teflon-like Fluorine passivation across the inner sliding chamber bore
+[[parts.passivation.regions]]
+passivant = "fluorine"
+volume = { op = "cylinder", center = [0.0, 0.0, 0.0], axis = [0.0, 0.0, 1.0], radius = "bore_fluorine_r", half_length = "chamber_half_len + 1.0" }
+
+# ── Part 1: Coaxial Chiral (10,10) CNT Torque Axle ─────────────────────────────
+
+[[parts]]
+id = "cnt_drive_axle"
+name = "Coaxial (10,10) CNT Torque Axle"
+kind = "cnt"
+n = 10
+m = 10
+length = 5.6
+translation = [0.0, 0.0, "cnt_z_center"]
+
+# ── Part 2: Central 8-Tooth Diamondoid Drive Spur Pinion ───────────────────────
+
+[[parts]]
+id = "drive_spur_pinion"
+name = "Central 8-Tooth Drive Pinion"
+kind = "crystal"
+motif = { type = "cubic_diamond" }
+
+[parts.volume]
+op = "union"
+items = [
+  { op = "cylinder", center = [0.0, 0.0, "pinion_z"], axis = [0.0, 0.0, 1.0], radius = 10.0, half_length = "gear_half_t" },
+  { op = "cylinder", center = [11.2, 0.0, "pinion_z"], axis = [0.0, 0.0, 1.0], radius = 2.4, half_length = "gear_half_t" },
+  { op = "cylinder", center = [7.92, 7.92, "pinion_z"], axis = [0.0, 0.0, 1.0], radius = 2.4, half_length = "gear_half_t" },
+  { op = "cylinder", center = [0.0, 11.2, "pinion_z"], axis = [0.0, 0.0, 1.0], radius = 2.4, half_length = "gear_half_t" },
+  { op = "cylinder", center = [-7.92, 7.92, "pinion_z"], axis = [0.0, 0.0, 1.0], radius = 2.4, half_length = "gear_half_t" },
+  { op = "cylinder", center = [-11.2, 0.0, "pinion_z"], axis = [0.0, 0.0, 1.0], radius = 2.4, half_length = "gear_half_t" },
+  { op = "cylinder", center = [-7.92, -7.92, "pinion_z"], axis = [0.0, 0.0, 1.0], radius = 2.4, half_length = "gear_half_t" },
+  { op = "cylinder", center = [0.0, -11.2, "pinion_z"], axis = [0.0, 0.0, 1.0], radius = 2.4, half_length = "gear_half_t" },
+  { op = "cylinder", center = [7.92, -7.92, "pinion_z"], axis = [0.0, 0.0, 1.0], radius = 2.4, half_length = "gear_half_t" },
+]
+
+# Germanium-doped central hub core (4-coordinated bulk atoms)
+[[parts.substitutions]]
+from = "C"
+to = "Ge"
+only_bond_count = 4
+volume = { op = "cylinder", center = [0.0, 0.0, "pinion_z"], axis = [0.0, 0.0, 1.0], radius = 5.0, half_length = "gear_half_t" }
+
+[parts.passivation]
+default = "hydrogen"
+reconstruct_100_dimers = true
+concave_policy = "fill_carbon"
+
+# ── Part 3: Central Helical Lead-Screw Metering Plunger ────────────────────────
+
+[[parts]]
+id = "helical_plunger"
+name = "Helical Lead-Screw Metering Plunger"
+kind = "crystal"
+motif = { type = "cubic_diamond" }
+
+[parts.volume]
+op = "union"
+items = [
+  { op = "cylinder", center = [0.0, 0.0, 3.5], axis = [0.0, 0.0, 1.0], radius = 6.2, half_length = 5.0 },
+  # Helical spiral timing lugs so both rotation and Z-stroke read crisply through the cutaway
+  { op = "cylinder", center = [5.6, 0.0, 1.0], axis = [0.0, 0.0, 1.0], radius = 1.4, half_length = 1.8 },
+  { op = "cylinder", center = [0.0, -5.6, 3.5], axis = [0.0, 0.0, 1.0], radius = 1.4, half_length = 1.8 },
+  { op = "cylinder", center = [-5.6, 0.0, 6.0], axis = [0.0, 0.0, 1.0], radius = 1.4, half_length = 1.8 },
+]
+
+# Germanium subsurface compression crown + Nitrogen index stripe for crisp visual telemetry
+[[parts.substitutions]]
+from = "C"
+to = "Ge"
+only_bond_count = 4
+volume = { op = "cylinder", center = [0.0, 0.0, 6.8], axis = [0.0, 0.0, 1.0], radius = 5.2, half_length = 1.8 }
+
+[[parts.substitutions]]
+from = "C"
+to = "N"
+only_bond_count = 3
+volume = { op = "cylinder", center = [0.0, -5.6, 3.5], axis = [0.0, 0.0, 1.0], radius = 2.2, half_length = 2.2 }
+
+[parts.passivation]
+default = "hydrogen"
+reconstruct_100_dimers = true
+concave_policy = "fill_carbon"
+
+# Fluorinated top sealing crown prevents adhesion to the check valve or molecular payload
+[[parts.passivation.regions]]
+passivant = "fluorine"
+volume = { op = "cylinder", center = [0.0, 0.0, 8.2], axis = [0.0, 0.0, 1.0], radius = 7.0, half_length = 1.2 }
+
+# ── Part 4: Left (-X) Counter-Rotating Molecular Intake Shutter Gear ───────────
+
+[[parts]]
+id = "intake_valve_gear"
+name = "Intake Rotary Shutter Gear (-X)"
+kind = "crystal"
+motif = { type = "cubic_diamond" }
+
+[parts.volume]
+op = "transform"
+translation = ["-gear_center_dist", 0.0, 0.0]
+[parts.volume.inner]
+op = "subtract"
+[parts.volume.inner.base]
+op = "transform"
+rotation_deg = [0.0, 0.0, 22.5]
+[parts.volume.inner.base.inner]
+op = "union"
+items = [
+  { op = "cylinder", center = [0.0, 0.0, "pinion_z"], axis = [0.0, 0.0, 1.0], radius = 10.0, half_length = "gear_half_t" },
+  { op = "cylinder", center = [11.2, 0.0, "pinion_z"], axis = [0.0, 0.0, 1.0], radius = 2.4, half_length = "gear_half_t" },
+  { op = "cylinder", center = [7.92, 7.92, "pinion_z"], axis = [0.0, 0.0, 1.0], radius = 2.4, half_length = "gear_half_t" },
+  { op = "cylinder", center = [0.0, 11.2, "pinion_z"], axis = [0.0, 0.0, 1.0], radius = 2.4, half_length = "gear_half_t" },
+  { op = "cylinder", center = [-7.92, 7.92, "pinion_z"], axis = [0.0, 0.0, 1.0], radius = 2.4, half_length = "gear_half_t" },
+  { op = "cylinder", center = [-11.2, 0.0, "pinion_z"], axis = [0.0, 0.0, 1.0], radius = 2.4, half_length = "gear_half_t" },
+  { op = "cylinder", center = [-7.92, -7.92, "pinion_z"], axis = [0.0, 0.0, 1.0], radius = 2.4, half_length = "gear_half_t" },
+  { op = "cylinder", center = [0.0, -11.2, "pinion_z"], axis = [0.0, 0.0, 1.0], radius = 2.4, half_length = "gear_half_t" },
+  { op = "cylinder", center = [7.92, -7.92, "pinion_z"], axis = [0.0, 0.0, 1.0], radius = 2.4, half_length = "gear_half_t" },
+]
+# Eccentric molecular transfer port pocket (opens on intake downstroke)
+[parts.volume.inner.cut]
+op = "cylinder"
+center = [-4.4, 0.0, "pinion_z"]
+axis = [0.0, 0.0, 1.0]
+radius = 3.4
+half_length = "gear_half_t + 1.0"
+
+# Nitrogen-doped intake pocket marker (CPK blue)
+[[parts.substitutions]]
+from = "C"
+to = "N"
+only_bond_count = 3
+volume = { op = "cylinder", center = ["intake_port_x", 0.0, "pinion_z"], axis = [0.0, 0.0, 1.0], radius = 5.4, half_length = "gear_half_t + 0.5" }
+
+[parts.passivation]
+default = "hydrogen"
+reconstruct_100_dimers = true
+concave_policy = "fill_carbon"
+
+# ── Part 5: Right (+X) Counter-Rotating Molecular Exhaust Shutter Gear ─────────
+
+[[parts]]
+id = "exhaust_valve_gear"
+name = "Exhaust Rotary Shutter Gear (+X)"
+kind = "crystal"
+motif = { type = "cubic_diamond" }
+
+[parts.volume]
+op = "transform"
+translation = ["gear_center_dist", 0.0, 0.0]
+[parts.volume.inner]
+op = "subtract"
+[parts.volume.inner.base]
+op = "transform"
+rotation_deg = [0.0, 0.0, 22.5]
+[parts.volume.inner.base.inner]
+op = "union"
+items = [
+  { op = "cylinder", center = [0.0, 0.0, "pinion_z"], axis = [0.0, 0.0, 1.0], radius = 10.0, half_length = "gear_half_t" },
+  { op = "cylinder", center = [11.2, 0.0, "pinion_z"], axis = [0.0, 0.0, 1.0], radius = 2.4, half_length = "gear_half_t" },
+  { op = "cylinder", center = [7.92, 7.92, "pinion_z"], axis = [0.0, 0.0, 1.0], radius = 2.4, half_length = "gear_half_t" },
+  { op = "cylinder", center = [0.0, 11.2, "pinion_z"], axis = [0.0, 0.0, 1.0], radius = 2.4, half_length = "gear_half_t" },
+  { op = "cylinder", center = [-7.92, 7.92, "pinion_z"], axis = [0.0, 0.0, 1.0], radius = 2.4, half_length = "gear_half_t" },
+  { op = "cylinder", center = [-11.2, 0.0, "pinion_z"], axis = [0.0, 0.0, 1.0], radius = 2.4, half_length = "gear_half_t" },
+  { op = "cylinder", center = [-7.92, -7.92, "pinion_z"], axis = [0.0, 0.0, 1.0], radius = 2.4, half_length = "gear_half_t" },
+  { op = "cylinder", center = [0.0, -11.2, "pinion_z"], axis = [0.0, 0.0, 1.0], radius = 2.4, half_length = "gear_half_t" },
+  { op = "cylinder", center = [7.92, -7.92, "pinion_z"], axis = [0.0, 0.0, 1.0], radius = 2.4, half_length = "gear_half_t" },
+]
+# 180-degree out-of-phase exhaust transfer pocket (opens on compression upstroke)
+[parts.volume.inner.cut]
+op = "cylinder"
+center = [4.4, 0.0, "pinion_z"]
+axis = [0.0, 0.0, 1.0]
+radius = 3.4
+half_length = "gear_half_t + 1.0"
+
+# Silicon-doped exhaust hub (4-coordinated bulk atoms) + Fluorinated transfer pocket rim
+[[parts.substitutions]]
+from = "C"
+to = "Si"
+only_bond_count = 4
+volume = { op = "cylinder", center = ["exhaust_si_x", 0.0, "pinion_z"], axis = [0.0, 0.0, 1.0], radius = 4.2, half_length = "gear_half_t" }
+
+[parts.passivation]
+default = "hydrogen"
+reconstruct_100_dimers = true
+concave_policy = "fill_carbon"
+
+[[parts.passivation.regions]]
+passivant = "fluorine"
+volume = { op = "cylinder", center = ["exhaust_port_x", 0.0, "pinion_z"], axis = [0.0, 0.0, 1.0], radius = 5.0, half_length = "gear_half_t + 1.0" }
+
+# ── Part 6: Top Cantilevered Si-Doped Compliant Flexure Check-Valve ────────────
+
+[[parts]]
+id = "check_valve_flexure"
+name = "Si-Doped Compliant Flexure Check-Valve"
+kind = "crystal"
+motif = { type = "cubic_diamond" }
+
+[parts.volume]
+op = "union"
+items = [
+  { op = "aabb", min = [-18.5, -4.2, "flexure_z_lo"], max = [13.5, 4.2, "flexure_z_hi"] },
+  { op = "cylinder", center = [0.0, 0.0, "flexure_z_lo - 0.6"], axis = [0.0, 0.0, 1.0], radius = 5.6, half_length = 1.4 },
+]
+
+# Compliant Silicon-doped living hinge (4-coordinated bulk atoms)
+[[parts.substitutions]]
+from = "C"
+to = "Si"
+only_bond_count = 4
+volume = { op = "aabb", min = [-16.0, -5.0, "flexure_z_lo - 0.5"], max = [-8.5, 5.0, "flexure_z_hi + 0.5"] }
+
+[parts.passivation]
+default = "hydrogen"
+reconstruct_100_dimers = true
+concave_policy = "fill_carbon"
+
+# Non-stick Fluorine coating on the exhaust nozzle sealing face
+[[parts.passivation.regions]]
+passivant = "fluorine"
+volume = { op = "cylinder", center = [0.0, 0.0, "flexure_z_lo - 1.4"], axis = [0.0, 0.0, 1.0], radius = 6.4, half_length = 1.4 }
+
+# ── Interactive Design-Mode Kinematic Mates (Synchronized Scrubbing) ───────────
+
+[[mates]]
+kind = "fixed"
+id = "housing_anchor"
+name = "Chamber Anchor"
+part = "manifold_housing"
+
+[[mates]]
+kind = "revolute"
+id = "pinion_mate"
+name = "Central Drive Pinion"
+part = "drive_spur_pinion"
+axis_origin = [0.0, 0.0, "pinion_z"]
+axis_dir = [0.0, 0.0, 1.0]
+min_deg = -140.0
+max_deg = 140.0
+
+[[mates]]
+kind = "revolute"
+id = "cnt_axle_mate"
+name = "CNT Torque Axle (1:1)"
+part = "cnt_drive_axle"
+axis_origin = [0.0, 0.0, "cnt_z_center"]
+axis_dir = [0.0, 0.0, 1.0]
+min_deg = -140.0
+max_deg = 140.0
+coupled_to = "pinion_mate"
+ratio = 1.0
+
+[[mates]]
+kind = "helical"
+id = "plunger_helical_mate"
+name = "Helical Metering Plunger"
+part = "helical_plunger"
+axis_origin = [0.0, 0.0, 3.5]
+axis_dir = [0.0, 0.0, 1.0]
+pitch_angstrom = "plunger_pitch"
+min_turns = -0.38
+max_turns = 0.38
+coupled_to = "pinion_mate"
+ratio = 0.002777777777777778
+
+[[mates]]
+kind = "revolute"
+id = "intake_valve_mate"
+name = "Intake Shutter Gear (-1:1)"
+part = "intake_valve_gear"
+axis_origin = ["-gear_center_dist", 0.0, "pinion_z"]
+axis_dir = [0.0, 0.0, 1.0]
+min_deg = -140.0
+max_deg = 140.0
+coupled_to = "pinion_mate"
+ratio = -1.0
+
+[[mates]]
+kind = "revolute"
+id = "exhaust_valve_mate"
+name = "Exhaust Shutter Gear (-1:1)"
+part = "exhaust_valve_gear"
+axis_origin = ["gear_center_dist", 0.0, "pinion_z"]
+axis_dir = [0.0, 0.0, 1.0]
+min_deg = -140.0
+max_deg = 140.0
+coupled_to = "pinion_mate"
+ratio = -1.0
+
+[[mates]]
+kind = "revolute"
+id = "check_valve_mate"
+name = "Check-Valve Flexure Lift"
+part = "check_valve_flexure"
+axis_origin = [-17.5, 0.0, "flexure_mid_z"]
+axis_dir = [0.0, -1.0, 0.0]
+min_deg = -2.0
+max_deg = 16.0
+
+# ── Live Coupled BAOAB Multibody Machine Co-Simulator (300 K) ──────────────────
+
+[machine]
+temperature_k = 300.0
+dt_fs = 15.0
+
+[[machine.joints]]
+kind = "revolute_bearing"
+id = "pinion_drive"
+name = "Central Drive Pinion"
+part = "drive_spur_pinion"
+axis_origin = [0.0, 0.0, "pinion_z"]
+axis_dir = [0.0, 0.0, 1.0]
+pmf_amplitude_mev = 10.0
+pmf_harmonics = 8
+radial_stiffness_npm = 280.0
+drag_coeff_nms_rad = 1.6e-30
+
+[[machine.joints]]
+kind = "revolute_bearing"
+id = "cnt_axle"
+name = "Coaxial (10,10) CNT Axle"
+part = "cnt_drive_axle"
+axis_origin = [0.0, 0.0, "cnt_z_center"]
+axis_dir = [0.0, 0.0, 1.0]
+pmf_amplitude_mev = 6.0
+pmf_harmonics = 10
+radial_stiffness_npm = 310.0
+drag_coeff_nms_rad = 0.8e-30
+
+[[machine.joints]]
+kind = "helical_screw"
+id = "plunger_screw"
+name = "Helical Metering Plunger"
+part = "helical_plunger"
+axis_origin = [0.0, 0.0, 3.5]
+axis_dir = [0.0, 0.0, 1.0]
+pitch_a_per_rev = "plunger_pitch"
+pmf_amplitude_mev = 12.0
+pmf_harmonics = 6
+drag_coeff_nms_rad = 1.4e-30
+
+[[machine.joints]]
+kind = "revolute_bearing"
+id = "intake_valve"
+name = "Intake Shutter Gear (-X)"
+part = "intake_valve_gear"
+axis_origin = ["-gear_center_dist", 0.0, "pinion_z"]
+axis_dir = [0.0, 0.0, 1.0]
+pmf_amplitude_mev = 10.0
+pmf_harmonics = 8
+radial_stiffness_npm = 260.0
+drag_coeff_nms_rad = 1.4e-30
+
+[[machine.joints]]
+kind = "revolute_bearing"
+id = "exhaust_valve"
+name = "Exhaust Shutter Gear (+X)"
+part = "exhaust_valve_gear"
+axis_origin = ["gear_center_dist", 0.0, "pinion_z"]
+axis_dir = [0.0, 0.0, 1.0]
+pmf_amplitude_mev = 10.0
+pmf_harmonics = 8
+radial_stiffness_npm = 260.0
+drag_coeff_nms_rad = 1.4e-30
+
+[[machine.joints]]
+kind = "compliant_flexure"
+id = "relief_valve"
+name = "Compliant Check-Valve Flexure"
+part = "check_valve_flexure"
+axis_origin = [-17.5, 0.0, "flexure_mid_z"]
+axis_dir = [0.0, -1.0, 0.0]
+is_rotational = true
+stiffness_si = 7.5e-18
+cubic_stiffness_si = 4.0e-17
+drag_coeff_si = 2.0e-30
+
+# Elastic mechanical couplings tying all 5 drivetrain DOFs into one coherent machine
+[[machine.joints]]
+kind = "gear_mesh"
+name = "Pinion-to-CNT Torque Spline"
+driving = "pinion_drive"
+driven = "cnt_axle"
+ratio = 1.0
+tooth_stiffness_nm_rad = 3.2e-17
+mesh_damping_nms_rad = 4.5e-31
+
+[[machine.joints]]
+kind = "gear_mesh"
+name = "Pinion-to-Helical Screw Coupling"
+driving = "pinion_drive"
+driven = "plunger_screw"
+ratio = 1.0
+tooth_stiffness_nm_rad = 3.0e-17
+mesh_damping_nms_rad = 4.0e-31
+
+[[machine.joints]]
+kind = "gear_mesh"
+name = "Pinion-to-Intake Shutter Mesh"
+driving = "pinion_drive"
+driven = "intake_valve"
+ratio = -1.0
+tooth_stiffness_nm_rad = 3.0e-17
+mesh_damping_nms_rad = 4.0e-31
+
+[[machine.joints]]
+kind = "gear_mesh"
+name = "Pinion-to-Exhaust Shutter Mesh"
+driving = "pinion_drive"
+driven = "exhaust_valve"
+ratio = -1.0
+tooth_stiffness_nm_rad = 3.0e-17
+mesh_damping_nms_rad = 4.0e-31
+
+# Conservative steric hard stops bounding the helical plunger inside the pressure barrel
+[[machine.joints]]
+kind = "hard_stop"
+name = "Plunger Stroke Limiter"
+target = "plunger_screw"
+min_q = -2.2
+max_q = 2.2
+wall_stiffness_si = 5.0e-17
+
+[[machine.joints]]
+kind = "hard_stop"
+name = "Check-Valve Seating Stop"
+target = "relief_valve"
+min_q = -0.02
+max_q = 0.28
+wall_stiffness_si = 6.0e-17
+
+# Reciprocating 10 GHz oscillatory drive cycling intake -> compression -> exhaust continuously
+[[machine.drives]]
+kind = "harmonic_oscillator"
+name = "Reciprocating Pinion Crank Drive"
+target = "pinion_drive"
+amplitude_si = 6.5e-19
+frequency_hz = 1.0e10
+
+# Synchronized chamber pressure pulse lifting the compliant check-valve on compression strokes
+[[machine.drives]]
+kind = "harmonic_oscillator"
+name = "Chamber Exhaust Pressure Pulse"
+target = "relief_valve"
+amplitude_si = 1.4e-18
+frequency_hz = 1.0e10
