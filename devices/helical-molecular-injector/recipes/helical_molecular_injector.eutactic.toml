@@ -2,6 +2,11 @@ schema_version = 1
 name = "Diamondoid Helical Molecular Injector & Dual-Port Valve"
 description = "7-part, 6-element (C, H, F, Si, N, Ge) atomistic rotary-to-helical molecular pump with a cutaway fluorinated pressure chamber, coaxial (10,10) CNT torque axle, meshed counter-rotating intake & exhaust shutter gears, twisting helical lead-screw plunger, and cantilevered Si-doped compliant check-valve flexure."
 
+# Default hero camera looking straight into the front (-Y) fluorinated cutaway chamber
+[camera]
+yaw_deg = -90.0
+pitch_deg = 20.0
+
 # ── Parametric Design Knobs (tunable in Inspector & Design Sweep) ──────────────
 
 [params.bore_radius]
