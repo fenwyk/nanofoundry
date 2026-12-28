@@ -1,100 +1,100 @@
 {
-  "device_name": "Diamondoid Helical Molecular Injector & Dual-Port Valve",
-  "total_atoms": 7877,
+  "device_name": "Diamondoid Helical Molecular Injector & Dual-Port Valve (v2)",
+  "total_atoms": 13345,
   "part_count": 7,
   "element_counts": {
-    "C": 4628,
-    "F": 621,
-    "Ge": 114,
-    "H": 2279,
-    "N": 30,
-    "Si": 205
+    "C": 7956,
+    "F": 711,
+    "Ge": 143,
+    "H": 4325,
+    "N": 16,
+    "Si": 194
   },
-  "total_mass_ag": 0.139717023371139,
+  "total_mass_ag": 0.21501573645589456,
   "static_drc_errors": 0,
-  "static_min_clearance_a": 3.5009630027336884,
-  "nve_first_law_residual": 4.0754378620923633e-7,
+  "static_min_clearance_a": 3.8286411986107223,
+  "nve_first_law_residual": 3.758445543588952e-7,
   "sim_duration_ps": 59.999999999998046,
-  "plunger_axial_stroke_a": 3.5641637911869593,
-  "measured_intake_gear_ratio": -1.0083989510088618,
-  "measured_exhaust_gear_ratio": -1.0059121456893125,
-  "check_valve_lift_deg": 11.235292304866949,
+  "plunger_axial_stroke_a": 3.6364552450318968,
+  "measured_intake_gear_ratio": -1.0152123198138778,
+  "measured_exhaust_gear_ratio": -1.019553535434489,
+  "check_valve_lift_deg": 11.375047454313544,
   "joint_strokes": [
     {
       "name": "Central Drive Pinion",
-      "min_q": 0.0022379322122264623,
-      "max_q": 2.327765740294025,
-      "peak_to_peak_q": 2.3255278080817985,
-      "max_speed_ghz": 19.92833102925889
+      "min_q": 0.001183128713321999,
+      "max_q": 2.403485520368032,
+      "peak_to_peak_q": 2.40230239165471,
+      "max_speed_ghz": 22.082625935758465
     },
     {
-      "name": "Coaxial (10,10) CNT Axle",
-      "min_q": -0.0021128812044935003,
-      "max_q": 2.3313054447044324,
-      "peak_to_peak_q": 2.333418325908926,
-      "max_speed_ghz": 32.92129024158938
+      "name": "Coaxial (12,12) CNT Sleeve",
+      "min_q": -0.0014779741909867364,
+      "max_q": 2.4161368681786546,
+      "peak_to_peak_q": 2.4176148423696415,
+      "max_speed_ghz": 25.884137709068323
     },
     {
       "name": "Helical Metering Plunger",
-      "min_q": 0.006417163881632028,
-      "max_q": 2.2458473203983718,
-      "peak_to_peak_q": 2.2394301565167396,
-      "max_speed_ghz": 25.980977176096378
+      "min_q": 0.0018852488461513581,
+      "max_q": 2.286737465426207,
+      "peak_to_peak_q": 2.2848522165800556,
+      "max_speed_ghz": 24.860037954653556
     },
     {
       "name": "Intake Shutter Gear (-X)",
-      "min_q": -2.3489335816830277,
-      "max_q": -0.0038737794714043434,
-      "peak_to_peak_q": 2.3450598022116234,
-      "max_speed_ghz": 21.05370789714045
+      "min_q": -2.441308523236223,
+      "max_q": -0.0024615393100177636,
+      "peak_to_peak_q": 2.4388469839262052,
+      "max_speed_ghz": 21.029534303094167
     },
     {
       "name": "Exhaust Shutter Gear (+X)",
-      "min_q": -2.3411565289114926,
-      "max_q": -0.0018798616237669277,
-      "peak_to_peak_q": 2.339276667287726,
-      "max_speed_ghz": 20.279920235036695
+      "min_q": -2.450387612446557,
+      "max_q": -0.001111715852269484,
+      "peak_to_peak_q": 2.449275896594288,
+      "max_speed_ghz": 21.308145538536717
     },
     {
       "name": "Compliant Check-Valve Flexure",
-      "min_q": -0.046108715964243624,
-      "max_q": 0.1960928431439108,
-      "peak_to_peak_q": 0.2422015591081544,
-      "max_speed_ghz": 7.390742503504043
+      "min_q": -0.054953167638003654,
+      "max_q": 0.1985320306483706,
+      "peak_to_peak_q": 0.2534851982863743,
+      "max_speed_ghz": 9.921272287769373
     }
   ],
   "swept_drc_errors": 0,
-  "swept_min_clearance_a": 3.3849236413189976,
+  "swept_min_clearance_a": 3.7692172843057103,
   "bore_sweep": [
     {
-      "bore_radius_a": 11.4,
-      "atom_count": 7366,
-      "drc_errors": 0,
-      "min_clearance_a": 2.212639537120051
+      "bore_radius_a": 12.0,
+      "atom_count": 12725,
+      "drc_errors": 5,
+      "min_clearance_a": 2.079815269439016
     },
     {
-      "bore_radius_a": 12.2,
-      "atom_count": 7593,
+      "bore_radius_a": 12.7,
+      "atom_count": 12922,
       "drc_errors": 0,
-      "min_clearance_a": 3.2994109497321076
+      "min_clearance_a": 2.9011548658947306
     },
     {
-      "bore_radius_a": 13.0,
-      "atom_count": 7877,
+      "bore_radius_a": 13.4,
+      "atom_count": 13276,
       "drc_errors": 0,
-      "min_clearance_a": 3.5009630027336884
+      "min_clearance_a": 3.019357623576838
     },
     {
-      "bore_radius_a": 13.8,
-      "atom_count": 8117,
+      "bore_radius_a": 14.1,
+      "atom_count": 13424,
       "drc_errors": 0,
-      "min_clearance_a": 3.5009630027336884
+      "min_clearance_a": 3.8286411986107223
     },
     {
-      "bore_radius_a": 14.6,
-      "atom_count": 8622,
+      "bore_radius_a": 14.8,
+      "atom_count": 13798,
       "drc_errors": 0,
-      "min_clearance_a": 3.5009630027336884
+      "min_clearance_a": 3.8286411986107223
     }
   ]
 }

@@ -6,12 +6,12 @@ A **7-part, 6-element (`C, H, F, Si, N, Ge`) atomistic Diamondoid Helical-Screw 
 
 Instead of a single bearing or gear pair, the **Helical Molecular Injector** couples **six active nanomechanical degrees of freedom** into one coherent positive-displacement molecular pumping cycle:
 
-1. **Cutaway Fluorinated Pressure Chamber (`manifold_housing`, frozen anchor, `4,383` atoms):** Hollow cubic-diamond pressure barrel (`bore_radius = 13.0 Å`, `chamber_half_len = 15.0 Å`) with reinforcing top/bottom collar flanges, a **Teflon-like Fluorine (`F`) low-friction sliding bore lining**, a **Silicon (`Si`) mid-barrel structural hoop**, and a precision front (`-Y`) CSG cutaway window revealing the internal stroke.
-2. **Coaxial Chiral `(10,10)` CNT Torque Axle (`cnt_drive_axle`, `140` atoms):** Sleeved coaxially inside the fluorinated lower bore at `0.35+ nm` vdW clearance, spline-coupled (`+1:1`) to the central drive pinion.
-3. **Central 8-Tooth Drive Pinion (`drive_spur_pinion`, `931` atoms):** `Ge`-cored diamondoid spur gear driven by a reciprocating **`10 GHz` harmonic crank drive**, distributing synchronized power upward into the helical plunger and laterally into both rotary valve shutters.
-4. **Helical Lead-Screw Metering Plunger (`helical_plunger`, `334` atoms):** Coupled via **`gear_mesh` (`+1:1`)** onto a **`helical_screw` (`10 Å/rev`)** joint with conservative steric `hard_stop` limits—simultaneously twisting `+128°` and stroking **`3.56 Å`** vertically inside the fluorinated barrel, marked with a `N` (blue) phase stripe and `Ge`/`F` non-stick compression crown.
-5. **Dual Out-of-Phase Counter-Rotating Shutter Gears (`intake_valve_gear` `-X` `858` atoms & `exhaust_valve_gear` `+X` `892` atoms):** Two 8-tooth spur gears meshed on opposite flanks at **`-1:1` (`-1.008` / `-1.006` measured)** with `180°`-phased eccentric molecular transfer ports (`N`-marked blue intake pocket on `-X`, `F`-lined green exhaust pocket + `Si` hub on `+X`).
-6. **Cantilevered `Si`-Doped Compliant Flexure Check-Valve (`check_valve_flexure`, `339` atoms):** Monolithic diamondoid cantilever with a `Si`-doped living hinge and `F`-passivated exhaust sealing face, rocking open by **`11.24°`** in phase with each compression upstroke (`compliant_flexure` + seating `hard_stop`).
+1. **Monolithic Chassis (`manifold_housing`, frozen anchor, `9,202` atoms):** Single covalent cubic-diamond structure fusing the cutaway **Fluorine (`F`)**-lined pressure barrel (`bore_radius = 13.8 Å`, `Si` structural hoop), twin rear frame stanchions, lower gearbox carrier baseplate (with a Fluorinated central pinion thrust pad), two stationary vertical gear bearing axles, and twin upper check-valve clevis forks—zero floating brackets anywhere.
+2. **Coaxial `(12,12)` CNT Telescoping Torque Sleeve (`cnt_drive_axle`, `312` atoms):** Nested coaxially inside the fluorinated chamber bore (`3.82 Å` radial gap), physically overlapping both the Drive Pinion's rising spindle below and the Helical Plunger's descending stem above.
+3. **Central 8-Tooth Drive Pinion & Integrated Spindle (`drive_spur_pinion`, `1,330` atoms):** `Ge`-cored diamondoid spur gear with a monolithic rising drive spindle nesting inside the `(12,12)` CNT sleeve, driven by a reciprocating `10 GHz` harmonic crank drive.
+4. **Helical Lead-Screw Metering Plunger & Stem (`helical_plunger`, `393` atoms):** Coupled via **`gear_mesh` (`+1:1`)** onto a **`helical_screw` (`10 Å/rev`)** joint with conservative steric `hard_stop` limits—simultaneously twisting `+131°` and stroking **`3.64 Å`** vertically while its descending drive stem telescopes inside the CNT sleeve.
+5. **Hollow-Hub Counter-Rotating Shutter Gears on Physical Axles (`intake_valve_gear` `-X` `896` atoms & `exhaust_valve_gear` `+X` `908` atoms):** Two 8-tooth spur gears rotating cleanly around the chassis's stationary bearing axles (`3.77 Å` vdW bearing clearance) in `-1:1` (`-1.015` / `-1.020`) elastic tooth mesh, with `180°`-phased rim transfer notches (`N` blue intake notch, `F` green exhaust notch + `Si` counterweight).
+6. **Clevis-Mounted `Si`-Doped Compliant Check-Valve (`check_valve_flexure`, `304` atoms):** Cantilevered diamondoid valve with a `Si`-doped root cradled between the chassis's twin upper clevis forks (`4.11 Å` clearance) and a non-stick `F` nozzle sealing face, rocking open by **`11.38°`** on compression upstrokes.
 
 ## Live `eutactic` Workbench Verification (Apple M4 Metal)
 
@@ -27,13 +27,13 @@ Instead of a single bearing or gear pair, the **Helical Molecular Injector** cou
 
 | Metric | Measured Value |
 | :--- | :--- |
-| **Total atoms / parts / mass** | **`7,877` atoms** (`4,628 C · 2,279 H · 621 F · 205 Si · 114 Ge · 30 N`) · `7` parts · `0.14 ag` |
-| **Static Atomic DRC** | **`0` errors** · min inter-part clearance **`3.501 Å` (`0.350 nm`)** |
-| **Dynamic Swept-Envelope DRC (16 poses)** | **`0` errors** · worst clearance **`3.385 Å` (`0.339 nm`)** |
-| **Conservative NVE First-Law residual** | **`4.075 × 10⁻⁷`** (`< 10⁻³` gate) |
-| **300 K BAOAB First-Law residual (`42 ps`)** | **`1.0 × 10⁻⁴`** (`Drive Work 8.100 eV = Bath 6.984 + Mesh 0.607 + E_mech 0.509 eV`) |
-| **Helical plunger stroke / gear ratios / valve lift** | **`3.56 Å`** axial stroke · **`-1.008` / `-1.006`** shutter gear ratios · **`11.24°`** check-valve lift |
-| **Live Metal rendering throughput** | **`62 fps`** continuous live playback at Retina `2720 × 1680` (`6.5` avg draw calls) |
+| **Total atoms / parts / mass** | **`13,345` atoms** (`7,956 C · 4,325 H · 711 F · 194 Si · 143 Ge · 16 N`, `18,996` bonds) · `7` parts · `0.22 ag` |
+| **Static Atomic DRC** | **`0` errors** · min inter-part clearance **`3.829 Å` (`0.383 nm`)** |
+| **Dynamic Swept-Envelope DRC (16 poses)** | **`0` errors** · worst clearance **`3.769 Å` (`0.377 nm`)** |
+| **Conservative NVE First-Law residual** | **`3.758 × 10⁻⁷`** (`< 10⁻³` gate) |
+| **300 K BAOAB First-Law residual (`42 ps`)** | **`2.0 × 10⁻⁵`** (`Drive Work 10.686 eV = Bath 9.096 + Mesh 0.361 + E_mech 1.228 eV`) |
+| **Helical plunger stroke / gear ratios / valve lift** | **`3.64 Å`** axial stroke · **`-1.015` / `-1.020`** shutter gear ratios · **`11.38°`** check-valve lift |
+| **Live Metal rendering throughput** | **`60 fps`** continuous live playback at Retina `2720 × 1680` |
 
 ## Quick Start
 

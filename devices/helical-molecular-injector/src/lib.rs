@@ -273,7 +273,7 @@ pub fn run_full_verification(
 
     // Parametric bore_radius clearance sweep across 5 design points.
     let mut bore_sweep = Vec::with_capacity(5);
-    for bore_r in [11.4, 12.2, 13.0, 13.8, 14.6] {
+    for bore_r in [12.0, 12.7, 13.4, 14.1, 14.8] {
         let mut ov = BTreeMap::new();
         ov.insert("bore_radius".to_string(), bore_r);
         let candidate = build_injector_with_overrides(&ov)?;

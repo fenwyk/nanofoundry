@@ -1,7 +1,7 @@
 {
-  "atoms": 7877,
-  "bonds": 11339,
+  "atoms": 13345,
+  "bonds": 18996,
   "parts": 7,
-  "frozen_atoms": 3453,
-  "mol2_bytes": 1004593
+  "frozen_atoms": 7888,
+  "mol2_bytes": 1696043
 }

@@ -9,7 +9,7 @@ use helical_molecular_injector::{
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let built = build_default_injector()?;
-    let (report, _swept) = run_full_verification(&built)?;
+    let (report, swept) = run_full_verification(&built)?;
 
     let out_dir = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("artifacts");
     let exported = export_device_artifacts(&built, &report, &out_dir)?;
@@ -29,6 +29,12 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         report.swept_drc_errors,
         report.swept_min_clearance_a.unwrap_or(0.0)
     );
+    for pair in swept.part_pair_clearances.iter().take(8) {
+        println!(
+            "  Swept pair {:38} <-> {:38} : {:.3} Å",
+            pair.part_a_name, pair.part_b_name, pair.min_clearance_angstrom
+        );
+    }
     println!(
         "NVE First-Law residual: {:.3e} | 300 K sim: {:.1} ps",
         report.nve_first_law_residual, report.sim_duration_ps
